@@ -1,0 +1,410 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Лесная долина — непрерывный мир</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
+.hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(42px,8vw,95px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
+<script src="assets.js"></script>
+<script>
+'use strict';
+const W=1280,H=720,X=330,SECTION=11400,END=34200,SCALE=.46;
+const $=id=>document.getElementById(id),ctx=$('canvas').getContext('2d',{alpha:false});
+let imgs={},ready=false,paused=false,started=false,finished=false,last=0;
+let s={},hazards=[],branches=[],displayHp=-1,level=1,cinema=null;
+function reset(n=level){level=n;cinema=null;s={size:1,visualSize:1,camY:0,pulse:0,puzzle:puzzleState(),x:X,dist:(level-1)*SECTION,y:390,v:0,speed:0,mode:'flight',i:8,anim:0,phase:0,landFrom:0,queued:false,hp:3,immune:0,dead:false,hit:new Set()};finished=false;paused=false;started=false;last=0;$('message').classList.toggle('show',false);updateUI();draw();}
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mod=(v,n)=>((v%n)+n)%n;
+function groundAt(world){return assets.groundWorld[clamp(Math.round(world+130),0,assets.groundWorld.length-1)];}
+function surface(){return groundAt(s.dist+X+15);}
+function unpack(m){m.bytes=Uint8Array.from(atob(m.bits),c=>c.charCodeAt(0));return m;}
+function alphaAt(m,u,v){if(u<0||u>=1||v<0||v>=1)return false;let j=Math.floor(v*m.h)*m.w+Math.floor(u*m.w);return (m.bytes[j>>3]&(128>>(j&7)))!==0;}
+// A seeded schedule keeps layouts reproducible on retries but avoids repeating a short pattern.
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+function shuffled(items,random){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function placeSimple(){
+ 
+ const random=rng(1826);
+ let pos=10;
+ // Keep broad openings above the route; branch spacing and size vary deterministically.
+ for(let k=0;pos<SECTION+100;k++){
+  let i=k<2?k:Math.floor(random()*imgs.branches.length),im=imgs.branches[i],h=k<2?[210,250][k]:Math.round(185+random()*65);
+  branches.push({i,x:pos,y:-8,w:im.width*h/im.height,h});
+  pos+=k===0?690:Math.round(580+random()*260);
+ }
+ const groundIds=[0,1,2,3,4,5,6,7,8,9,10,11];
+ let bag=[0,9,3,6,1,10,4,7,2,11,5,8],lastID=-1,target=1050,j=0;
+ while(target<SECTION+X-350){
+   if(!bag.length){bag=shuffled(groundIds,random);if(bag[0]===lastID)[bag[0],bag[1]]=[bag[1],bag[0]];}
+   let id=bag.shift();lastID=id;
+   let im=assets.obstacles[id],type=Math.floor(id/3),w=Math.round([146,140,130,176][type]*(.90+random()*.2)),h=w*im.h/im.w;
+   let best=null;
+   for(let cx=target-90;cx<=target+90;cx+=10){let vals=[-.38,-.2,0,.2,.38].map(q=>groundAt(cx+w*q));let score=Math.max(...vals)-Math.min(...vals)+Math.abs(cx-target)*.09;
+   if(!best||score<best.score)best={cx,score,base:Math.max(...vals)};}
+   hazards.push({id,x:best.cx-w/2,y:best.base-h+4,w,h,key:'l1g'+j++,stage:1});
+   target+=Math.round(490+random()*150);
+ }
+ // Overhead threats occur about half as often and are attached to a real rendered branch.
+ const airIds=[12,13,14,15,16,17];let airBag=[12,15,13,16,14,17],lastAir=-1,previous=-10000,a=0;
+ for(let k=1;k<branches.length;k++){
+  let b=branches[k];if(b.x>SECTION+X-160)break;
+  if(b.x-previous<1100)continue;
+  if(k>1&&random()<.18)continue;
+  if(!airBag.length){airBag=shuffled(airIds,random);if(airBag[0]===lastAir)[airBag[0],airBag[1]]=[airBag[1],airBag[0]];}
+  let id=airBag.shift();lastAir=id;let im=assets.obstacles[id],height=Math.round(130+random()*38),w=height*im.w/im.h;
+  let [u,v]=assets.branchAnchors[b.i];hazards.push({id,x:b.x+b.w*u-w*.5,y:b.y+b.h*v-14,w,h:height,key:'l1a'+a++,stage:1});previous=b.x;
+ }
+}
+function placeTraining(){
+ 
+ const random=rng(1826);
+ // Training route authored by hand: progressively introduce ascent, descent and combinations.
+ // Times are the approximate seconds when the bird reaches the center of the challenge.
+ const gates=[
+  {t:9,side:'up',id:2,top:330},
+  {t:16,side:'down',id:16,bottom:385},
+  {t:23,side:'up',id:7,top:323},
+  {t:30,side:'down',id:13,bottom:405},
+  {t:36,side:'up',id:4,top:315},
+  {t:42,side:'down',id:17,bottom:415},
+  {t:48,side:'up',id:8,top:308},
+  {t:54,side:'down',id:14,bottom:398}
+ ];
+ const wx=t=>SECTION+X+t*190;
+ function ground(id,center,top=null){
+  let im=assets.obstacles[id],type=Math.floor(id/3),best=null;
+  for(let cx=center-95;cx<=center+95;cx+=10){
+    let h=top===null?([146,140,130,176][type]*im.h/im.w):clamp(groundAt(cx)-top,190,340);
+    let w=h*im.w/im.h;let vals=[-.39,-.2,0,.2,.39].map(q=>groundAt(cx+w*q));
+    let base=(Math.max(...vals)+Math.min(...vals))/2;
+    let score=(Math.max(...vals)-Math.min(...vals))*1.4+Math.abs(cx-center)*.16+ (top===null?0:Math.abs(base-h-top)*.25);
+    if(!best||score<best.score)best={cx,base,h,w,score};
+  }
+  let {cx,base,h,w}=best;hazards.push({id,x:cx-w/2,y:base-h+5,w,h,key:'l2g'+hazards.length,challenge:top!==null,stage:2});
+ }
+ function makeBranch(center,i,h){
+  let im=imgs.branches[i],w=im.width*h/im.height,[u,v]=assets.branchAnchors[i];
+  let b={i,x:center-w*u,y:-8,w,h};branches.push(b);return {b,u,v};
+ }
+ function hanging(id,center,bottom){
+  let i=[0,1,2][Math.floor(random()*3)],{b,u,v}=makeBranch(center,i,230);
+  let y=b.y+b.h*v-14,h=bottom-y,im=assets.obstacles[id],w=h*im.w/im.h;
+  hazards.push({id,x:center-w*.5,y,w,h,key:'l2a'+hazards.length,challenge:bottom>=300,stage:2});
+ }
+ // Scenic branches don't cross the flight path and don't deal damage.
+ for(let k=0,pos=SECTION+350;pos<SECTION*2+W;k++,pos+=Math.round(600+random()*260)){
+   let h=k<2?[210,250][k]:Math.round(180+random()*55),i=k<2?k:Math.floor(random()*imgs.branches.length),im=imgs.branches[i];
+   if(gates.some(g=>g.side==='down'&&Math.abs(wx(g.t)-(pos+im.width*h/im.height*.48))<335))continue;
+   branches.push({i,x:pos,y:-8,w:im.width*h/im.height,h});
+ }
+ // Intro and recovery obstacles use smaller variants; all approved types appear.
+ [[3.5,0],[6,9],[13,3],[20,10],[26,6],[33,1],[39,5],[45,11],[51,0],[57,8]].forEach(([t,id])=>ground(id,wx(t)));
+ gates.forEach(g=>g.side==='up'?ground(g.id,wx(g.t),g.top):hanging(g.id,wx(g.t),g.bottom));
+ // Two early short harmless-to-mid-flight hazards introduce overhead danger before the big descent.
+ hanging(12,wx(5),226);hanging(15,wx(12),225);
+ hazards.sort((a,b)=>a.x-b.x);branches.sort((a,b)=>a.x-b.x);
+}
+function placeHazards(){hazards=[];branches=[];placeSimple();placeTraining();placePuzzle();placeThirdHazards();hazards.sort((a,b)=>a.x-b.x);branches.sort((a,b)=>a.x-b.x);}
+function hitHazards(){if(level===3&&['fall','tunnel'].includes(s.puzzle.phase))return;
+ if(s.hp<=0)return;const birdKey=s.mode==='idle'?'landing':s.mode,bm=assets.birdMasks[birdKey][s.i];
+ let bs=SCALE*(s.visualSize||1),bx=s.dist+X-190*bs,by=s.y-245*bs,bw=405*bs,bh=447*bs;
+ if(s.immune>0)return;for(const o of hazards){if(o.x+o.w<bx||o.x>bx+bw||s.hit.has(o.key))continue;
+  const x0=Math.max(bx,o.x),x1=Math.min(bx+bw,o.x+o.w),y0=Math.max(by,o.y),y1=Math.min(by+bh,o.y+o.h);
+  if(x1<=x0||y1<=y0)continue;
+  let count=0,m=assets.obstacles[o.id].mask;
+  for(let y=y0+2;y<y1&&count<3;y+=3)for(let x=x0+2;x<x1&&count<3;x+=3)
+   if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(m,(x-o.x)/o.w,(y-o.y)/o.h))count++;
+  if(count>=3){s.hit.add(o.key);s.hp--;s.immune=1.15;
+   if(s.hp===0){s.dead=true;finished=true;updateUI();}
+   break;}
+ }
+}
+function img(src){return new Promise((ok,no)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=no;a.src=src;});}
+function tile(im,offset,y,width,height){let i=Math.floor(offset/width),x=i*width-offset;while(x<W){ctx.save();if(mod(i,2)===1){ctx.translate(x+width,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,width,height);}else ctx.drawImage(im,x,y,width,height);ctx.restore();i++;x+=width;}}
+function draw(){
+ if(!ready)return;
+ ctx.fillStyle="#132936";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,-(s.camY||0));
+ if(level===3&&s.camY>0){let im=imgs.cave;ctx.save();ctx.filter='brightness(0.65)';ctx.drawImage(im,0,im.height*.78,im.width,im.height*.22,0,705,W,595);ctx.restore();}
+ const farOffset=110+s.dist*.16,treeOffset=460+s.dist*.48,floorOffset=130+s.dist;
+ for(let j=0;j<imgs.worldBg.length;j++){let im=imgs.worldBg[j],x=assets.worldBg[j].x-farOffset;if(x+im.width>0&&x<W)ctx.drawImage(im,x,0);}
+ for(const t of assets.treeLayout){let x=t.x-treeOffset;if(x+t.w>0&&x<W)ctx.drawImage(imgs.worldTrees[t.id],x,t.y,t.w,t.h);}
+ for(let j=0;j<imgs.worldFloor.length;j++){let im=imgs.worldFloor[j],x=assets.worldFloor[j].x-floorOffset;if(x+im.width>0&&x<W)ctx.drawImage(im,x,assets.worldFloorY);}
+
+ // Branches are attached to the near plane and recur with wide open spaces.
+ for(const b of branches){let x=b.x-s.dist;if(x+b.w>=0&&x<W)ctx.drawImage(imgs.branches[b.i],x,b.y,b.w,b.h);}
+ for(const o of hazards){let x=o.x-s.dist;if(x+o.w>=0&&x<W)ctx.drawImage(imgs.obstacles[o.id],x,o.y,o.w,o.h);}
+ drawPuzzle();
+ let im=imgs.bird[s.mode==='idle'?'landing':s.mode][s.i];
+ ctx.save();if(s.immune>0&&!s.dead&&Math.floor(s.immune*12)%2===0)ctx.globalAlpha=.48;
+ let bs=SCALE*(s.visualSize||1);if(s.x-190*bs<W&&s.x+(405-190)*bs>0)ctx.drawImage(im,s.x-190*bs,s.y-245*bs,im.width*bs,im.height*bs);ctx.restore();ctx.restore();
+ if(displayHp!==s.hp){displayHp=s.hp;$('hearts').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart '+(i>=s.hp?'lost':'')+'">♥</span>').join('');}$('hurt').classList.toggle('active',s.immune>.9);
+ $('progress').style.width=(100*clamp((s.dist-(level-1)*SECTION)/SECTION,0,1))+'%';
+}
+function flap(){if(!ready||paused||finished||cinema||level===3&&s.puzzle.phase==='fall')return;if(!started){start();return;}
+ if(s.mode==='landing'){s.queued=true;}
+ else if(s.mode==='idle'){beginTakeoff();}
+ else if(s.mode==='flight')s.v=level===3?(s.size<.8?-310:s.size>1.5?-110:-270):-270;
+ else if(s.mode==='takeoff'&&s.i>=15)s.v=Math.min(s.v,level===3&&s.size<.8?-310:-270);
+}
+function beginTakeoff(){s.mode='takeoff';s.i=0;s.anim=0;s.phase=0;s.v=0;s.queued=false;}
+function start(){if(!ready)return;started=true;paused=false;finished=false;s.speed=190;s.v=-170;last=0;updateUI();}
+function updateUI(){let o=$('overlay');o.hidden=ready&&started&&!paused&&!finished;
+ const won=finished&&!s.dead;
+ $('panel').classList.toggle('result',won);
+ $('headline').textContent=finished?(s.dead?'Попробуй ещё раз':'Уровень '+level+' пройден!'):paused?'Пауза':'Лесная долина · Уровень '+level;
+ $('subtitle').textContent=!ready?'Загрузка…':finished?(s.dead?'Закончилось здоровье.':level<3?'':'Следующий уровень пока в разработке.'):paused?'':'Касайся экрана для взмаха · обходи препятствия';
+ $('repeat').hidden=!won;$('repeat').disabled=!won;$('levelSelect').hidden=!ready||started; $('menu').hidden=!ready||!started||(!paused&&!finished);
+ for(let n=1;n<=3;n++)$('level'+n).setAttribute('aria-pressed',String(n===level));
+ $('start').disabled=!ready||(won&&level===3);
+ $('start').textContent=finished?(s.dead?'Повторить':'Продолжить'):paused?'Продолжить':'Начать полёт';
+ $('pause').textContent=paused?'▶':'Ⅱ';
+ $('flap').style.visibility=cinema||won?'hidden':'visible';
+}
+function beginExit(){
+ const target=SECTION*level,remaining=Math.max(0,target-s.dist),speed=Math.max(1,s.speed);
+ cinema={kind:'exit',t:0,from:s.dist,end:target,brake:Math.max(.05,2*remaining/speed),worldX:s.dist+X,y:s.y,v:s.v,speed};
+ // A successful checkpoint is invulnerable; control returns at the next level.
+ s.mode='flight';s.i=s.i%17;s.anim=0;s.queued=false;s.immune=0;
+ $('message').classList.toggle('show',false);updateUI();
+}
+function beginEntry(){
+ cinema={kind:'entry',t:0,y:s.y};s.x=-105;s.mode='flight';s.i=8;s.anim=0;s.v=0;s.speed=0;s.queued=false;
+ updateUI();
+}
+function cinematicStep(dt){
+ const c=cinema;c.t+=dt;
+ s.anim+=dt;while(s.anim>=.04){s.anim-=.04;s.i=(s.i+1)%17;}
+ if(c.kind==='exit'){
+   let p=clamp(c.t/c.brake,0,1);
+   // Exact stopping point with zero terminal velocity; the slope starts at flight speed.
+   s.dist=c.from+(c.end-c.from)*(2*p-p*p);
+   s.speed=c.speed*(1-p);
+   const birdWorld=c.worldX+c.speed*c.t+0.5*550*c.t*c.t;
+   s.x=birdWorld-s.dist;
+   // Ease toward a clear flying lane, with no sudden vertical jump.
+   let q=1-Math.exp(-3.2*c.t);s.y=c.y+(clamp(c.y-35,280,405)-c.y)*q;
+   if(s.x-190*SCALE>W+12&&p>=1){
+     s.dist=c.end;s.speed=0;s.v=0;cinema=null;finished=true;updateUI();
+   }
+ }else{
+   let p=clamp(c.t/.95,0,1),q=p*p*(3-2*p);
+   s.x=-105+(X+105)*q;
+   if(p>=1){s.x=X;cinema=null;s.speed=190;s.v=-100;updateUI();}
+ }
+}
+function advanceFrame(){if(s.mode==='flight')s.i=(s.i+1)%17;
+ else if(s.mode==='landing'){if(s.i<29)s.i++;else{s.mode='idle';s.i=29;s.speed=0;if(s.queued)beginTakeoff();}}
+ else if(s.mode==='takeoff'){if(s.i<26)s.i++;else{s.mode='flight';s.i=6;s.v=Math.min(s.v,-100);}}}
+function step(dt){
+ if(!started||paused||finished||!ready)return;
+ if(cinema){cinematicStep(dt);return;}
+ if(level===3){thirdStep(dt);return;}
+ s.immune=Math.max(0,s.immune-dt);
+ // No horizontal braking occurs until actual contact with the terrain.
+ if(s.mode==='flight'){
+  s.speed=190;s.v+=490*dt;s.y+=s.v*dt;s.dist+=s.speed*dt;
+  if(s.y<119){s.y=119;s.v=Math.max(0,s.v);}
+  if(s.y+25>=surface()){s.y=surface()-25;s.landFrom=s.y;s.mode='landing';s.i=0;s.anim=0;s.phase=0;s.v=0;}
+ }else if(s.mode==='landing'){
+  s.phase+=dt;let p=clamp(s.phase/.72,0,1);s.speed=190*(1-p)*(1-p);
+  s.dist+=s.speed*dt;
+  let q=clamp(s.phase/.72,0,1);s.y=surface()-(25+45*q);
+ }else if(s.mode==='idle'){s.speed=0;s.y=surface()-70;}
+ else if(s.mode==='takeoff'){
+  s.phase+=dt;
+  if(s.i<12){s.y=surface()-70;s.speed=0;}
+  else {let p=clamp((s.phase-.48)/.45,0,1);s.speed=190*p;s.dist+=s.speed*dt;if(s.v===0)s.v=-240;s.v+=150*dt;s.y+=s.v*dt;}
+ }
+ if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
+ hitHazards();
+ if(s.dist>=SECTION*level-114&&!s.dead&&s.mode==='flight'){beginExit();return;}
+ const msg=$('message'),flightTime=(s.dist-(level-1)*SECTION)/190;let tip=s.mode==='idle'?'Коснись экрана, чтобы взлететь':level===2&&flightTime>=5.6&&flightTime<8.8?'Набери высоту — сделай несколько взмахов':level===2&&flightTime>=12.4&&flightTime<16?'Снизься — нажимай реже':'';msg.textContent=tip;msg.classList.toggle('show',!!tip);
+}
+const B3=SECTION*2, NAR={x:B3+2050,end:B3+2430,top:312,bot:444}, ROCK={shaft:B3+7450,wall:B3+8000,back:B3+9180,exit:B3+10340};
+function puzzleState(){return {phase:'surface',gate:false,broken:false,breakAge:0,waiting:'',bonuses:[
+ {id:'small',x:B3+1510,y:378,kind:'shrink',size:.48,label:'Уменьшение'},
+ {id:'normal',x:NAR.end+120,y:378,kind:'grow',size:1,label:'Обычный размер'},
+ {id:'giant',x:B3+7630,y:398,kind:'grow',size:2.55,label:'Увеличение'},
+ {id:'secret',x:B3+7850,y:814,kind:'shrink',size:.48,label:'Уменьшение',hidden:true},
+ {id:'restore',x:ROCK.exit+130,y:390,kind:'grow',size:1,label:'Обычный размер'}
+]};}
+function placePuzzle(){let rn=rng(881);for(let x=B3+650;x<END+W;x+=720+Math.round(rn()*130)){
+ if((x>NAR.x-600&&x<NAR.end+400)||(x>ROCK.shaft-900&&x<ROCK.exit+500))continue;
+ let i=Math.floor(rn()*imgs.branches.length),im=imgs.branches[i],h=195+rn()*45;branches.push({i,x,y:-8,w:im.width*h/im.height,h,stage:3});
+}}
+function placeThirdHazards(){
+ // Relative world positions, hand-authored to reserve all bonus and puzzle approaches.
+ const groundPlan=[[800,9,142],[3100,1,152],[3850,7,172],[4630,3,155],[5470,11,190],[6370,5,170],[11050,6,140]];
+ const airPlan=[[520,12,242],[3530,16,294],[4260,13,310],[5000,15,285],[6010,17,300],[6740,14,265],[10830,12,240]];
+ const avoid=[[1100,2850],[7060,10730]];
+ function safe(x,w){return !avoid.some(([a,b])=>x+w>B3+a&&x<B3+b);}
+ for(const [rel,id,w] of groundPlan){
+  let center=B3+rel,im=assets.obstacles[id],h=w*im.h/im.w,best=null;
+  for(let cx=center-45;cx<=center+45;cx+=10){let vals=[-.38,-.2,0,.2,.38].map(q=>groundAt(cx+w*q));let score=Math.max(...vals)-Math.min(...vals)+Math.abs(cx-center)*.12;if(!best||score<best.score)best={cx,base:Math.max(...vals),score};}
+  let x=best.cx-w/2;if(safe(x,w))hazards.push({id,x,y:best.base-h+4,w,h,key:'l3g'+rel,stage:3});
+ }
+ for(const [rel,id,bottom] of airPlan){
+  let center=B3+rel,i=(id-12)%imgs.branches.length,im=imgs.branches[i],bh=210,bw=im.width*bh/im.height,[u,v]=assets.branchAnchors[i],b={i,x:center-bw*u,y:-8,w:bw,h:bh};
+  let y=b.y+bh*v-14,h=bottom-y,o=assets.obstacles[id],w=h*o.w/o.h,x=center-w/2;
+  if(h>30&&safe(x,w)){// replace overlapping scenic branch with the exact branch used as an attachment
+   branches=branches.filter(o=>o.stage!==3||Math.abs((o.x+o.w*.5)-center)>250);
+   branches.push(b);hazards.push({id,x,y,w,h,key:'l3a'+rel,stage:3});
+  }
+ }
+}
+function tunnelBottom(x){if(x<=ROCK.back)return 960;let p=clamp((x-ROCK.back)/(ROCK.exit-ROCK.back),0,1);p=p*p*(3-2*p);return 960+(groundAt(x)-960)*p;}
+function tunnelTop(x){if(x<ROCK.wall)return groundAt(x)-15; if(x<=ROCK.back)return 724;let p=clamp((x-ROCK.back)/(ROCK.exit-ROCK.back),0,1);return 724-390*p;}
+function grantBonus(b){
+ if(b.got)return;b.got=true;s.size=b.size;s.pulse=.9;
+ if(b.id==='giant'){s.puzzle.phase='fall';s.v=Math.max(65,s.v);s.mode='flight';s.i=6;s.anim=0;s.queued=false;}
+ if(b.id==='secret'){s.puzzle.phase='tunnel';s.mode='flight';s.i=6;s.v=25;s.anim=0;}
+}
+function pickBonuses(){
+ if(level!==3)return;
+ let wx=s.dist+X;
+ for(const b of s.puzzle.bonuses){
+  if(b.got||b.hidden||b.id==='secret'&&s.puzzle.phase!=='fall')continue;
+  if(Math.hypot(wx+12*s.visualSize-b.x,s.y-b.y)<(b.id==='normal'?54:42)+18*s.visualSize)grantBonus(b);
+ }
+}
+function recoverBonus(id,wx,y){let b=s.puzzle.bonuses.find(v=>v.id===id);if(!b.got&&Math.abs(b.x-wx)>65){b.x=wx+18;b.y=y;}return b;}
+function updatePuzzleMessage(){
+ let p=s.puzzle,wx=s.dist+X,tip='';
+ if(p.waiting==='shrink')tip='Проход слишком узкий. Подбери уменьшение.';
+ else if(p.waiting==='align')tip='Выровняй высоту и пролетай через щель.';
+ else if(p.waiting==='giant')tip='Скала закрывает путь. Найди увеличение.';
+ else if(p.phase==='fall')tip=p.broken?'Под полом спрятан бонус!':'Большая птица слишком тяжёлая — пол проломится!';
+ else if(p.phase==='tunnel')tip=wx<ROCK.back?'Лети под скалой':'Набирай высоту к выходу';
+ else if(wx>B3+900&&wx<NAR.x+100)tip='Возьми фиолетовый бонус, чтобы стать маленькой';
+ else if(wx>NAR.end-80&&wx<NAR.end+300)tip='Золотой бонус возвращает обычный размер';
+ else if(wx>ROCK.shaft-600&&wx<ROCK.wall)tip='Возьми увеличение над треснувшим полом';
+ else if(p.phase==='outside'&&wx<ROCK.exit+420)tip='Тайный проход пройден!';
+ if(s.mode==='idle'&&!p.waiting)tip='Коснись экрана, чтобы взлететь';
+ $('message').textContent=tip;$('message').classList.toggle('show',!!tip);
+}
+function thirdStep(dt){
+ s.immune=Math.max(0,s.immune-dt);const p=s.puzzle,wx0=s.dist+X;s.visualSize+=(s.size-s.visualSize)*Math.min(1,dt*9);if(Math.abs(s.visualSize-s.size)<.005)s.visualSize=s.size;
+ s.pulse=Math.max(0,s.pulse-dt);if(p.broken)p.breakAge+=dt;
+ p.waiting='';
+ if(p.phase==='fall'){
+   // No flap can prevent the weight-driven fall, but the fall happens only after collecting the bonus.
+   s.v+=1050*dt;s.y+=s.v*dt;s.dist=Math.min(s.dist+190*dt,ROCK.wall-105-X);s.speed=190;
+   let wx=s.dist+X;
+   if(!p.broken&&s.y+47*s.visualSize>=groundAt(wx)){
+     p.broken=true;p.breakAge=0;
+     let bonus=p.bonuses.find(b=>b.id==='secret');bonus.hidden=false;bonus.x=Math.min(ROCK.wall-105,wx+45);bonus.y=814;
+   }
+   if(p.broken){pickBonuses();if(p.phase==='fall'&&s.y>=824){let bonus=p.bonuses.find(b=>b.id==='secret');s.y=814;grantBonus(bonus);}}
+ }else{
+   let inTunnel=p.phase==='tunnel',scale=s.visualSize,grav=s.size<.8?445:490;
+   let floorAt=x=>inTunnel?tunnelBottom(x):groundAt(x);
+   let roofAt=x=>inTunnel?tunnelTop(x)+48*scale:Math.max(58,119*scale);
+   if(s.mode==='flight'){
+     s.speed=190;s.v+=grav*dt;s.y+=s.v*dt;s.dist+=s.speed*dt;
+     let wx=s.dist+X,base=floorAt(wx);
+     if(s.y<roofAt(wx)){s.y=roofAt(wx);s.v=Math.max(0,s.v);}
+     if(s.y+25*scale>=base){s.y=base-25*scale;s.mode='landing';s.i=0;s.anim=0;s.phase=0;s.v=0;}
+   }else if(s.mode==='landing'){
+     s.phase+=dt;let f=clamp(s.phase/.72,0,1);s.speed=190*(1-f)*(1-f);s.dist+=s.speed*dt;
+     let wx=s.dist+X;s.y=floorAt(wx)-(25+45*f)*scale;
+   }else if(s.mode==='idle'){s.speed=0;s.y=floorAt(s.dist+X)-70*scale;}
+   else if(s.mode==='takeoff'){
+     s.phase+=dt;if(s.i<12){s.y=floorAt(s.dist+X)-70*scale;s.speed=0;}
+     else {s.speed=190*clamp((s.phase-.48)/.45,0,1);s.dist+=s.speed*dt;if(s.v===0)s.v=s.size<.8?-310:-240;s.v+=150*dt;s.y+=s.v*dt;}
+   }
+   let wx=s.dist+X;
+   if(!p.gate&&wx>=NAR.x-38&&wx<NAR.end+50){
+     let low=NAR.top+46*scale,high=NAR.bot-42*scale;
+     if(!p.gateEntered&&(s.size>.6||s.y<low||s.y>high)){
+       s.dist=NAR.x-38-X;s.speed=0;p.waiting=s.size>.6?'shrink':'align';
+       if(s.size>.6)recoverBonus('small',s.dist+X,378);
+     }else{
+       p.gateEntered=true;s.y=clamp(s.y,low,high);
+       if((s.y===low&&s.v<0)||(s.y===high&&s.v>0))s.v=0;
+       if(s.mode!=='flight'){s.mode='flight';s.i=8;s.anim=0;}
+     }
+   }
+   if(wx>=NAR.end+35)p.gate=true;
+   // The solid boulder cannot be flown through or over. Missed bonus is recoverable at the barrier.
+   if(!p.broken&&s.dist+X>=ROCK.wall-105){
+     s.dist=ROCK.wall-105-X;s.speed=0;p.waiting='giant';recoverBonus('giant',s.dist+X,398);
+   }
+   if(inTunnel&&s.dist+X>=ROCK.exit){
+     p.phase='outside';s.mode='flight';s.i=8;s.anim=0;
+     s.y=Math.min(s.y,groundAt(s.dist+X)-45);s.v=Math.min(-90,s.v);
+     let b=p.bonuses.find(v=>v.id==='restore');b.y=clamp(s.y-40,315,540);
+   }
+   pickBonuses();
+ }
+ if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
+ const camTarget=p.phase==='fall'&&p.broken||p.phase==='tunnel'?clamp(s.y-350,0,520):0;
+ s.camY+=(camTarget-s.camY)*Math.min(1,dt*5.5);
+ if(Math.abs(s.camY-camTarget)<.2)s.camY=camTarget;
+ hitHazards();if(s.dead)return;
+ if(s.dist>=END-114&&p.phase==='outside'&&s.mode==='flight'){beginExit();return;}
+ updatePuzzleMessage();
+}
+function orb(b){let x=b.x-s.dist,y=b.y;if(x<-70||x>W+70||b.hidden||b.got)return;
+ let c=b.kind==='shrink'?'#ad7aff':'#ffc34a',glow=ctx.createRadialGradient(x,y,4,x,y,55);
+ glow.addColorStop(0,b.kind==='shrink'?'#b685ffcc':'#ffe6a3cc');glow.addColorStop(.6,b.kind==='shrink'?'#8240de99':'#e69a2499');glow.addColorStop(1,'#00000000');
+ ctx.fillStyle=glow;ctx.fillRect(x-55,y-55,110,110);
+ ctx.beginPath();ctx.arc(x,y,35,0,Math.PI*2);ctx.fillStyle=b.kind==='shrink'?'#7436bccc':'#a66d14cc';ctx.fill();ctx.strokeStyle='#fff0c8';ctx.lineWidth=3;ctx.stroke();
+ ctx.strokeStyle='#fffbed';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+ for(let i=0;i<4;i++){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4+i*Math.PI/2);ctx.beginPath();
+ if(b.kind==='grow'){ctx.moveTo(5,0);ctx.lineTo(22,0);ctx.moveTo(15,-7);ctx.lineTo(22,0);ctx.lineTo(15,7);}
+ else {ctx.moveTo(22,0);ctx.lineTo(6,0);ctx.moveTo(13,-7);ctx.lineTo(6,0);ctx.lineTo(13,7);}
+ ctx.stroke();ctx.restore();}
+}
+function drawCave(){
+ const p=s.puzzle;if(!p.broken)return;
+ let x0=ROCK.shaft,x1=ROCK.exit,im=imgs.cave;
+ ctx.save();ctx.beginPath();
+ for(let x=x0;x<=x1;x+=28){let y=groundAt(x)-4;if(x===x0)ctx.moveTo(x-s.dist,y);else ctx.lineTo(x-s.dist,y);}
+ ctx.lineTo(x1-s.dist,groundAt(x1)-4);ctx.lineTo(x1-s.dist,tunnelBottom(x1)+190);
+ for(let x=x1;x>=x0;x-=28)ctx.lineTo(x-s.dist,tunnelBottom(x)+190);
+ ctx.closePath();ctx.clip();
+ // Slices align the painted cavern floor to the gradually ascending exit geometry.
+ let a=Math.max(x0,Math.floor((s.dist-30-x0)/24)*24+x0),end=Math.min(x1,s.dist+W+30);
+ for(let x=a;x<end;x+=24){let w=Math.min(24,x1-x),sx=(x-x0)/(x1-x0)*im.width,sw=w/(x1-x0)*im.width,base=tunnelBottom(x);
+  ctx.drawImage(im,sx,0,sw,im.height,x-s.dist,base-420,w+.6,600);
+ }
+ // Vertical inlet and exit reveal the cave, using the naturally lit center of the cave art.
+ for(const [a,b] of [[ROCK.shaft,ROCK.wall],[ROCK.back+500,ROCK.exit]]){
+  let x=a-s.dist,w=b-a,top=groundAt(a)-4;
+  if(x+w>0&&x<W){ctx.save();ctx.beginPath();ctx.moveTo(x+10,top);ctx.lineTo(x+w-10,groundAt(b)-4);ctx.lineTo(x+w-45,tunnelBottom(b)-45);ctx.lineTo(x+38,tunnelBottom(a)-55);ctx.closePath();ctx.clip();
+   ctx.drawImage(im,im.width*.18,im.height*.27,im.width*.2,im.height*.43,x,top,w,Math.max(150,tunnelBottom(a)-top));
+   ctx.restore();}
+ }
+ ctx.restore();
+}
+function drawPuzzle(){
+ if(level!==3)return;let p=s.puzzle,rock=imgs.puzzleRocks;
+ function paint(i,x,y,w,h){x-=s.dist;if(x+w>0&&x<W)ctx.drawImage(rock[i],x,y,w,h);}
+ drawCave();
+ // Safe overhang and raised rock form a narrow opening, permanently attached to the terrain/top edge.
+ paint(0,NAR.x-95,-125,NAR.end-NAR.x+190,NAR.top+125);
+ paint(1,NAR.x-80,NAR.bot,NAR.end-NAR.x+160,groundAt(NAR.x+180)-NAR.bot+28);
+ let slabY=(groundAt(ROCK.shaft)+groundAt(ROCK.wall-30))/2-22;
+ if(!p.broken)paint(3,ROCK.shaft,slabY,ROCK.wall-ROCK.shaft,95);
+ // The boulder extends from above the screen to the solid ceiling of the tunnel.
+ paint(2,ROCK.wall-5,-135,ROCK.back-ROCK.wall+80,875);
+ if(p.broken&&p.breakAge<1.5){
+  const t=p.breakAge,im=rock[3];for(let j=0;j<9;j++){let sx=j*im.width/9,xx=ROCK.shaft+(j+.5)*(ROCK.wall-ROCK.shaft)/9-s.dist+Math.sin(j*8)*80*t,yy=slabY-45*t+230*t*t;
+   ctx.save();ctx.translate(xx,yy);ctx.rotate(t*(j%2?1:-1)*1.8);ctx.drawImage(im,sx,0,im.width/9,im.height,-24,-20,48,40);ctx.restore();}
+ }
+ for(const b of p.bonuses)orb(b);
+}
+
+function tick(t){let dt=last?Math.min(.04,(t-last)/1000):0;last=t;step(dt);draw();requestAnimationFrame(tick);}
+$('canvas').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+$('flap').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+function nextLevel(){
+ if(finished&&!s.dead&&level<3){level++;finished=false;s.hp=3;s.immune=0;s.size=s.visualSize=1;s.camY=0;s.puzzle=puzzleState();last=0;beginEntry();}
+ else if(finished&&s.dead){reset(level);start();}
+}
+for(let n=1;n<=3;n++)$('level'+n).onclick=()=>{if(ready&&!started)reset(n)};
+$('menu').onclick=()=>{if(ready&&(paused||finished))reset(level)};
+$('repeat').onclick=()=>{if(finished&&!s.dead){reset(level);start();}};
+$('start').onclick=()=>{if(finished){nextLevel()}else if(paused){paused=false;last=0;updateUI()}else start()};
+$('restart').onclick=()=>{if(ready)reset()};
+$('pause').onclick=()=>{if(ready&&started&&!finished){paused=!paused;last=0;updateUI()}};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(paused){paused=false;last=0;updateUI()}else flap()}}else if(e.code==='Escape'&&started&&!finished){paused=!paused;updateUI()}});
+addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&started&&!finished){paused=true;updateUI()}});
+Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map(v=>img(v.src))),Promise.all(assets.worldTrees.map(img)),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map(img)),img(assets.cave)]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,cave])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,cave};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
+</script></body></html>
