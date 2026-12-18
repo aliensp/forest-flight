@@ -148,7 +148,7 @@ function updateUI(){let o=$('overlay');o.hidden=ready&&started&&!paused&&!finish
  const won=finished&&!s.dead;
  $('panel').classList.toggle('result',won);
  $('headline').textContent=finished?(s.dead?'Попробуй ещё раз':'Уровень '+level+' пройден!'):paused?'Пауза':'Лесная долина · Уровень '+level;
- $('subtitle').textContent=!ready?'Загрузка…':finished?(s.dead?'Закончилось здоровье.':level<3?'':'Следующий уровень пока в разработке.'):paused?'':'Касайся экрана для взмаха · обходи препятствия';
+ $('subtitle').textContent=!ready?'Загрузка…':finished?(s.dead?(s.failReason||'Закончилось здоровье.'):level<3?'':'Следующий уровень пока в разработке.'):paused?'':'Касайся экрана для взмаха · обходи препятствия';
  $('repeat').hidden=!won;$('repeat').disabled=!won;$('levelSelect').hidden=!ready||started; $('menu').hidden=!ready||!started||(!paused&&!finished);
  for(let n=1;n<=3;n++)$('level'+n).setAttribute('aria-pressed',String(n===level));
  $('start').disabled=!ready||(won&&level===3);
@@ -216,13 +216,42 @@ function step(dt){
  if(s.dist>=SECTION*level-114&&!s.dead&&s.mode==='flight'){beginExit();return;}
  const msg=$('message'),flightTime=(s.dist-(level-1)*SECTION)/190;let tip=s.mode==='idle'?'Коснись экрана, чтобы взлететь':level===2&&flightTime>=5.6&&flightTime<8.8?'Набери высоту — сделай несколько взмахов':level===2&&flightTime>=12.4&&flightTime<16?'Снизься — нажимай реже':'';msg.textContent=tip;msg.classList.toggle('show',!!tip);
 }
-const B3=SECTION*2, NAR={x:B3+2050,end:B3+2430,top:312,bot:444}, ROCK={shaft:B3+7450,wall:B3+8000,back:B3+9180,exit:B3+10340};
+const B3=SECTION*2, NAR={x:B3+2050,end:B3+2430,top:332,bot:423}, ROCK={shaft:B3+7450,wall:B3+8000,back:B3+9180,exit:B3+10340};
+const ROCK_PROFILES=[[0.162,0.253,0.535,0.481,0.373,0.635,0.797,0.793,0.568,0.602,0.627,0.651,0.685,0.722,0.722,0.71,0.751,0.805,0.822,0.838,0.842,0.876,0.909,0.925,0.934,0.942,0.979,0.996,0.988,0.975,0.959,0.967,0.971,0.963,0.934,0.892,0.88,0.888,0.896,0.9,0.884,0.88,0.884,0.88,0.842,0.805,0.784,0.842,0.946,0.888,0.73,0.71,0.697,0.668,0.606,0.564,0.539,0.519,0.498,0.477,0.448,0.39,0.357,0.324,0.191],[0.973,0.949,0.854,0.854,0.862,0.805,0.759,0.77,0.776,0.73,0.665,0.638,0.451,0.432,0.422,0.419,0.419,0.351,0.316,0.214,0.114,0.092,0.081,0.073,0.054,0.032,0.032,0.022,0.016,0.03,0.027,0.022,0.022,0.027,0.024,0.003,0.008,0.003,0.016,0.022,0.038,0.032,0.043,0.051,0.081,0.168,0.273,0.295,0.281,0.278,0.311,0.316,0.335,0.535,0.632,0.627,0.624,0.635,0.746,0.83,0.819,0.816,0.862,0.911,0.968],[0.433,0.258,0.271,0.218,0.211,0.219,0.203,0.193,0.189,0.186,0.226,0.225,0.219,0.212,0.165,0.154,0.158,0.137,0.128,0.124,0.138,0.134,0.155,0.149,0.147,0.148,0.147,0.145,0.144,0.137,0.12,0.108,0.105,0.102,0.099,0.089,0.075,0.068,0.064,0.056,0.056,0.061,0.064,0.066,0.071,0.074,0.077,0.077,0.071,0.067,0.066,0.067,0.068,0.07,0.07,0.068,0.041,0.045,0.029,0.02,0.028,0.022,0.013,0.001,0.117]];
+function profileAt(i,u){let a=ROCK_PROFILES[i],t=clamp(u,0,1)*(a.length-1),k=Math.min(a.length-2,Math.floor(t));return a[k]+(a[k+1]-a[k])*(t-k);}
+function gateRocks(){return [{x:NAR.x-95,y:-125,w:NAR.end-NAR.x+190,h:NAR.top+125},{x:NAR.x-80,y:NAR.bot,w:NAR.end-NAR.x+160,h:groundAt(NAR.x+180)-NAR.bot+28}];}
+function gateEdges(wx){let [a,b]=gateRocks();let top=wx<a.x||wx>a.x+a.w?0:a.y+a.h*profileAt(0,(wx-a.x)/a.w);let bottom=wx<b.x||wx>b.x+b.w?groundAt(wx):b.y+b.h*profileAt(1,(wx-b.x)/b.w);return [Math.max(0,top),Math.min(groundAt(wx),bottom)];}
+function gateCrystals(){
+ let cx=NAR.x+165,[top,bottom]=gateEdges(cx),w=118,out=[];
+ for(const [id,flipped,edge] of [[6,true,top],[7,false,bottom]]){
+   let im=assets.obstacles[id],h=w*im.h/im.w;
+   out.push({id,x:cx-w/2,y:flipped?edge+13-h:edge-13,w,h,flipped});
+ }
+ return out;
+}
+function drawGateCrystals(){for(const o of gateCrystals()){let x=o.x-s.dist;if(x+o.w<0||x>W)continue;ctx.save();if(o.flipped){ctx.translate(x,o.y+o.h);ctx.scale(1,-1);ctx.drawImage(imgs.obstacles[o.id],0,0,o.w,o.h);}else ctx.drawImage(imgs.obstacles[o.id],x,o.y,o.w,o.h);ctx.restore();}}
+function gateCrystalHit(){let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale;
+ for(const o of gateCrystals()){
+   for(let y=Math.max(by,o.y)+1;y<Math.min(by+bh,o.y+o.h);y+=2)for(let x=Math.max(bx,o.x)+1;x<Math.min(bx+bw,o.x+o.w);x+=2)
+   if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(assets.obstacles[o.id].mask,(x-o.x)/o.w,o.flipped?1-(y-o.y)/o.h:(y-o.y)/o.h))return true;
+ }return false;
+}
+function wallFace(y){return ROCK.wall-5+(ROCK.back-ROCK.wall+80)*profileAt(2,(y+135)/875);}
+function puzzleFail(reason,lethal=false){s.speed=0;s.v=0;s.dead=true;finished=true;s.failReason=reason;if(lethal){s.hp=0;s.immune=1.15;}$('message').classList.toggle('show',false);updateUI();}
+function wallCrystals(){let list=[];for(let y=55,i=0;y<groundAt(ROCK.wall)-15;y+=103,i++){let id=6+i%3,im=assets.obstacles[id],w=133,h=w*im.h/im.w;list.push({id,x:wallFace(y)+12,y,w,h});}return list;}
+function drawWallCrystals(){for(const o of wallCrystals()){let x=o.x-s.dist;if(x+10<0||x-o.h>W)continue;ctx.save();ctx.translate(x,o.y);ctx.rotate(-Math.PI/2);ctx.drawImage(imgs.obstacles[o.id],-o.w/2,-o.h,o.w,o.h);ctx.restore();}}
+function wallCrystalHit(){let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale;
+ for(const o of wallCrystals()){if(bx+bw<o.x-o.h||bx>o.x||by+bh<o.y-o.w/2||by>o.y+o.w/2)continue;
+  for(let y=Math.max(by,o.y-o.w/2)+2;y<Math.min(by+bh,o.y+o.w/2);y+=3)for(let x=Math.max(bx,o.x-o.h)+2;x<Math.min(bx+bw,o.x);x+=3)
+   if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(assets.obstacles[o.id].mask,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h))return true;
+ }return false;
+}
 function puzzleState(){return {phase:'surface',gate:false,broken:false,breakAge:0,waiting:'',bonuses:[
  {id:'small',x:B3+1510,y:378,kind:'shrink',size:.48,label:'Уменьшение'},
- {id:'normal',x:NAR.end+120,y:378,kind:'grow',size:1,label:'Обычный размер'},
+ {id:'normal',x:NAR.end+145,y:327,kind:'grow',size:1,label:'Обычный размер'},
  {id:'giant',x:B3+7630,y:398,kind:'grow',size:2.55,label:'Увеличение'},
- {id:'secret',x:B3+7850,y:814,kind:'shrink',size:.48,label:'Уменьшение',hidden:true},
- {id:'restore',x:ROCK.exit+130,y:390,kind:'grow',size:1,label:'Обычный размер'}
+ {id:'secret',x:B3+7730,y:814,kind:'shrink',size:.48,label:'Уменьшение',hidden:true},
+ {id:'restore',x:ROCK.exit+130,y:418,kind:'grow',size:1,label:'Обычный размер'}
 ]};}
 function placePuzzle(){let rn=rng(881);for(let x=B3+650;x<END+W;x+=720+Math.round(rn()*130)){
  if((x>NAR.x-600&&x<NAR.end+400)||(x>ROCK.shaft-900&&x<ROCK.exit+500))continue;
@@ -255,20 +284,23 @@ function grantBonus(b){
  if(b.id==='giant'){s.puzzle.phase='fall';s.v=Math.max(65,s.v);s.mode='flight';s.i=6;s.anim=0;s.queued=false;}
  if(b.id==='secret'){s.puzzle.phase='tunnel';s.mode='flight';s.i=6;s.v=25;s.anim=0;}
 }
+function touchesBonus(b){
+ let scale=SCALE*s.visualSize,bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale,r=35,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i];
+ let x0=Math.max(bx,b.x-r),x1=Math.min(bx+bw,b.x+r),y0=Math.max(by,b.y-r),y1=Math.min(by+bh,b.y+r);
+ for(let y=y0+1;y<y1;y+=3)for(let x=x0+1;x<x1;x+=3)if((x-b.x)**2+(y-b.y)**2<=r*r&&alphaAt(bm,(x-bx)/bw,(y-by)/bh))return true;
+ return false;
+}
 function pickBonuses(){
  if(level!==3)return;
  let wx=s.dist+X;
  for(const b of s.puzzle.bonuses){
   if(b.got||b.hidden||b.id==='secret'&&s.puzzle.phase!=='fall')continue;
-  if(Math.hypot(wx+12*s.visualSize-b.x,s.y-b.y)<(b.id==='normal'?54:42)+18*s.visualSize)grantBonus(b);
+  if(touchesBonus(b))grantBonus(b);
  }
 }
-function recoverBonus(id,wx,y){let b=s.puzzle.bonuses.find(v=>v.id===id);if(!b.got&&Math.abs(b.x-wx)>65){b.x=wx+18;b.y=y;}return b;}
 function updatePuzzleMessage(){
  let p=s.puzzle,wx=s.dist+X,tip='';
- if(p.waiting==='shrink')tip='Проход слишком узкий. Подбери уменьшение.';
- else if(p.waiting==='align')tip='Выровняй высоту и пролетай через щель.';
- else if(p.waiting==='giant')tip='Скала закрывает путь. Найди увеличение.';
+ if(p.waiting==='align')tip='Выровняй высоту и пролетай через щель.';
  else if(p.phase==='fall')tip=p.broken?'Под полом спрятан бонус!':'Большая птица слишком тяжёлая — пол проломится!';
  else if(p.phase==='tunnel')tip=wx<ROCK.back?'Лети под скалой':'Набирай высоту к выходу';
  else if(wx>B3+900&&wx<NAR.x+100)tip='Возьми фиолетовый бонус, чтобы стать маленькой';
@@ -288,9 +320,9 @@ function thirdStep(dt){
    let wx=s.dist+X;
    if(!p.broken&&s.y+47*s.visualSize>=groundAt(wx)){
      p.broken=true;p.breakAge=0;
-     let bonus=p.bonuses.find(b=>b.id==='secret');bonus.hidden=false;bonus.x=Math.min(ROCK.wall-105,wx+45);bonus.y=814;
+     p.bonuses.find(b=>b.id==='secret').hidden=false;
    }
-   if(p.broken){pickBonuses();if(p.phase==='fall'&&s.y>=824){let bonus=p.bonuses.find(b=>b.id==='secret');s.y=814;grantBonus(bonus);}}
+   if(p.broken){pickBonuses();if(p.phase==='fall'&&s.y>=tunnelBottom(wx)-25*s.visualSize){s.y=tunnelBottom(wx)-25*s.visualSize;puzzleFail('Не удалось пройти под скалой.');return;}}
  }else{
    let inTunnel=p.phase==='tunnel',scale=s.visualSize,grav=s.size<.8?445:490;
    let floorAt=x=>inTunnel?tunnelBottom(x):groundAt(x);
@@ -309,26 +341,32 @@ function thirdStep(dt){
      else {s.speed=190*clamp((s.phase-.48)/.45,0,1);s.dist+=s.speed*dt;if(s.v===0)s.v=s.size<.8?-310:-240;s.v+=150*dt;s.y+=s.v*dt;}
    }
    let wx=s.dist+X;
-   if(!p.gate&&wx>=NAR.x-38&&wx<NAR.end+50){
-     let low=NAR.top+46*scale,high=NAR.bot-42*scale;
-     if(!p.gateEntered&&(s.size>.6||s.y<low||s.y>high)){
-       s.dist=NAR.x-38-X;s.speed=0;p.waiting=s.size>.6?'shrink':'align';
-       if(s.size>.6)recoverBonus('small',s.dist+X,378);
+   // The narrow opening follows the rocks' actual alpha silhouette, not their rectangles.
+   if(!p.gate&&wx>=NAR.x-60&&wx<NAR.end+65){
+     
+     let [top,bottom]=gateEdges(wx),low=top+46*scale,high=bottom-42*scale;
+     // Small bird has a clean, traversable lane between the tips. Normal bird can reach the crystal tips but cannot squeeze through.
+     if(Math.abs(wx-(NAR.x+165))<145&&s.size<.6){let [ct,cb]=gateEdges(NAR.x+165);low=Math.max(low,ct+13+92*scale);high=Math.min(high,cb-13-82*scale);}
+     if(!p.gateEntered&&(s.y<low||s.y>high)){
+       s.dist=NAR.x-60-X;s.speed=0;p.waiting='align';
      }else{
-       p.gateEntered=true;s.y=clamp(s.y,low,high);
+       p.gateEntered=true;s.y=clamp(s.y,low,Math.max(low,high));
        if((s.y===low&&s.v<0)||(s.y===high&&s.v>0))s.v=0;
        if(s.mode!=='flight'){s.mode='flight';s.i=8;s.anim=0;}
      }
    }
-   if(wx>=NAR.end+35)p.gate=true;
-   // The solid boulder cannot be flown through or over. Missed bonus is recoverable at the barrier.
-   if(!p.broken&&s.dist+X>=ROCK.wall-105){
-     s.dist=ROCK.wall-105-X;s.speed=0;p.waiting='giant';recoverBonus('giant',s.dist+X,398);
+   if(!p.gate&&gateCrystalHit()){puzzleFail('Столкновение с кристаллами.',true);return;}
+   // At the pinch point no full-size body can pass the crystal tips even in a folded-wing frame.
+   if(!p.gate&&s.size>.6&&wx>=NAR.x+165){let [top,bottom]=gateEdges(NAR.x+165);s.y=clamp(s.y,top+13,bottom-13);puzzleFail('Столкновение с кристаллами.',true);return;}
+   if(wx>=NAR.end+65)p.gate=true;
+   // These crystals are a lethal obstacle, not safe terrain.
+   if(!p.broken&&(wallCrystalHit()||wx+60*s.visualSize>=wallFace(s.y))){
+     puzzleFail('Столкновение с кристаллами.',true);return;
    }
    if(inTunnel&&s.dist+X>=ROCK.exit){
      p.phase='outside';s.mode='flight';s.i=8;s.anim=0;
      s.y=Math.min(s.y,groundAt(s.dist+X)-45);s.v=Math.min(-90,s.v);
-     let b=p.bonuses.find(v=>v.id==='restore');b.y=clamp(s.y-40,315,540);
+     
    }
    pickBonuses();
  }
@@ -378,12 +416,12 @@ function drawPuzzle(){
  function paint(i,x,y,w,h){x-=s.dist;if(x+w>0&&x<W)ctx.drawImage(rock[i],x,y,w,h);}
  drawCave();
  // Safe overhang and raised rock form a narrow opening, permanently attached to the terrain/top edge.
- paint(0,NAR.x-95,-125,NAR.end-NAR.x+190,NAR.top+125);
- paint(1,NAR.x-80,NAR.bot,NAR.end-NAR.x+160,groundAt(NAR.x+180)-NAR.bot+28);
+ gateRocks().forEach((r,i)=>paint(i,r.x,r.y,r.w,r.h));drawGateCrystals();
  let slabY=(groundAt(ROCK.shaft)+groundAt(ROCK.wall-30))/2-22;
  if(!p.broken)paint(3,ROCK.shaft,slabY,ROCK.wall-ROCK.shaft,95);
  // The boulder extends from above the screen to the solid ceiling of the tunnel.
  paint(2,ROCK.wall-5,-135,ROCK.back-ROCK.wall+80,875);
+ drawWallCrystals();
  if(p.broken&&p.breakAge<1.5){
   const t=p.breakAge,im=rock[3];for(let j=0;j<9;j++){let sx=j*im.width/9,xx=ROCK.shaft+(j+.5)*(ROCK.wall-ROCK.shaft)/9-s.dist+Math.sin(j*8)*80*t,yy=slabY-45*t+230*t*t;
    ctx.save();ctx.translate(xx,yy);ctx.rotate(t*(j%2?1:-1)*1.8);ctx.drawImage(im,sx,0,im.width/9,im.height,-24,-20,48,40);ctx.restore();}
