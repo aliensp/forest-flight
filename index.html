@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Лесная долина — непрерывный мир</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="contact-2"><title>Лесная долина — непрерывный мир</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
 .hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(42px,8vw,95px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
@@ -134,7 +134,9 @@ function draw(){
  drawPuzzle();
  let im=imgs.bird[s.mode==='idle'?'landing':s.mode][s.i];
  ctx.save();if(s.immune>0&&!s.dead&&Math.floor(s.immune*12)%2===0)ctx.globalAlpha=.48;
- let bs=SCALE*(s.visualSize||1);if(s.x-190*bs<W&&s.x+(405-190)*bs>0)ctx.drawImage(im,s.x-190*bs,s.y-245*bs,im.width*bs,im.height*bs);ctx.restore();ctx.restore();
+ let bs=SCALE*(s.visualSize||1);if(s.x-190*bs<W&&s.x+(405-190)*bs>0)ctx.drawImage(im,s.x-190*bs,s.y-245*bs,im.width*bs,im.height*bs);ctx.restore();
+ if(s.dead&&s.lastImpact){const x=s.lastImpact.x-s.dist,y=s.lastImpact.y;ctx.save();ctx.strokeStyle='#ffdf84';ctx.lineWidth=3;ctx.shadowColor='#ff431d';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ff6c38';ctx.beginPath();ctx.arc(x,y,3.8,0,Math.PI*2);ctx.fill();ctx.restore();}
+ ctx.restore();
  if(displayHp!==s.hp){displayHp=s.hp;$('hearts').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart '+(i>=s.hp?'lost':'')+'">♥</span>').join('');}$('hurt').classList.toggle('active',s.immune>.9);
  $('progress').style.width=(100*clamp((s.dist-(level-1)*SECTION)/SECTION,0,1))+'%';
 }
@@ -246,22 +248,29 @@ function opaqueAt(a,u,v){
  if(u<0||u>=1||v<0||v>=1)return false;
  return a.data[Math.floor(v*a.h)*a.w+Math.floor(u*a.w)]>=200;
 }
+// A lethal hit must penetrate both visible silhouettes, not skim antialiased tips.
+// The erosion is expressed in world pixels so it stays consistent with the displayed scale.
+function interiorAt(a,u,v,du,dv){
+ return opaqueAt(a,u,v)&&opaqueAt(a,u-du,v)&&opaqueAt(a,u+du,v)&&opaqueAt(a,u,v-dv)&&opaqueAt(a,u,v+dv)&&opaqueAt(a,u-du*.707,v-dv*.707)&&opaqueAt(a,u+du*.707,v-dv*.707)&&opaqueAt(a,u-du*.707,v+dv*.707)&&opaqueAt(a,u+du*.707,v+dv*.707);
+}
 function sideCrystalHit(list){
  const scale=SCALE*s.visualSize,im=imgs.bird[s.mode==='idle'?'landing':s.mode][s.i];
  const bx=s.dist+s.x-190*scale,by=s.y-245*scale,bw=im.width*scale,bh=im.height*scale;
+ const birdEdge=clamp(3.5*s.visualSize,1.8,5),crystalEdge=2.5;
  for(const o of list){
   const left=Math.max(bx,o.x-o.h),right=Math.min(bx+bw,o.x),top=Math.max(by,o.y-o.w/2),bottom=Math.min(by+bh,o.y+o.w/2);
-  if(right<=left||bottom<=top)continue;
+  if(right-left<2||bottom-top<2)continue;
   const bird=visibleAlpha(im),crystal=visibleAlpha(imgs.obstacles[o.id]);
-  let area=0;
-  // A single antialiased edge pixel must not kill the bird.
+  let area=0,points=[];
   for(let y=top+.5;y<bottom;y+=1)for(let x=left+.5;x<right;x+=1){
-   if(opaqueAt(bird,(x-bx)/bw,(y-by)/bh)&&opaqueAt(crystal,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h)){
-    if(++area>=8)return true;
+   if(interiorAt(bird,(x-bx)/bw,(y-by)/bh,birdEdge/bw,birdEdge/bh)&&interiorAt(crystal,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h,crystalEdge/o.w,crystalEdge/o.h)){
+    area++;points.push({x,y});
    }
   }
+  // Require a visible patch, rather than one point at the extremity of a wing.
+  if(area>=Math.max(12,Math.round(20*s.visualSize))){const point=points[Math.floor(points.length/2)];return {...point,area};}
  }
- return false;
+ return null;
 }
 // The only solid pixels are those drawn by the rock sprites themselves.
 const solidPixels=new Map();
@@ -394,7 +403,8 @@ function thirdStep(dt){
  pickBonuses();
  if(p.broken&&wx>=ROCK.exit){p.phase='outside';}
  if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
- if(gateCrystalHit()||((!p.broken||s.y<724)&&wallCrystalHit())){puzzleFail('Столкновение с кристаллами.',true);return;}
+ const contact=gateCrystalHit()||((!p.broken||s.y<724)&&wallCrystalHit());
+ if(contact){s.lastImpact=contact;puzzleFail('Столкновение с кристаллами.',true);return;}
  const camTarget=p.broken&&wx<ROCK.exit?clamp(s.y-350,0,520):0;
  s.camY+=(camTarget-s.camY)*Math.min(1,dt*5.5);if(Math.abs(s.camY-camTarget)<.2)s.camY=camTarget;
  hitHazards();if(s.dead)return;
