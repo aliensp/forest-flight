@@ -126,7 +126,7 @@ function draw(){
  for(let j=0;j<imgs.worldBg.length;j++){let im=imgs.worldBg[j],x=assets.worldBg[j].x-farOffset;if(x+im.width>0&&x<W)ctx.drawImage(im,x,0);}
  for(const t of assets.treeLayout){let x=t.x-treeOffset;if(x+t.w>0&&x<W)ctx.drawImage(imgs.worldTrees[t.id],x,t.y,t.w,t.h);}
  if(level===3)drawSubsoil();
- for(let j=0;j<imgs.worldFloor.length;j++){let im=imgs.worldFloor[j],x=assets.worldFloor[j].x-floorOffset;if(x+im.width>0&&x<W)ctx.drawImage(im,x,assets.worldFloorY);}
+ for(let j=0;j<imgs.worldFloor.length;j++){let im=imgs.worldFloor[j],x=assets.worldFloor[j].x-floorOffset;if(x+im.width>0&&x<W)ctx.drawImage(level===3&&s.dist+W>ROCK.shaft-650&&s.dist<ROCK.exit+850?softGround(j):im,x,assets.worldFloorY);}
 
  // Branches are attached to the near plane and recur with wide open spaces.
  for(const b of branches){let x=b.x-s.dist;if(x+b.w>=0&&x<W)ctx.drawImage(imgs.branches[b.i],x,b.y,b.w,b.h);}
@@ -238,19 +238,23 @@ function sideCrystalHit(list){let scale=SCALE*s.visualSize,bm=assets.birdMasks[s
    if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(assets.obstacles[o.id].mask,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h))return true;
  }return false;
 }
-// Collision against the actual frame silhouette at the proposed world position, not a lane or magnet.
-function gateContact(wx,y){if(wx<NAR.x-220||wx>NAR.end+240)return 0;
- let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=wx-190*scale,by=y-245*scale,bw=405*scale,bh=447*scale,hit=0;
- for(let u of [-.6,0,.6]){let px=wx+u*36*s.visualSize;let [top,bot]=gateEdges(px),r=55*s.visualSize*Math.sqrt(1-u*u);if(px>=NAR.x-95&&px<=NAR.end+95&&y-r<top)hit|=1;if(px>=NAR.x-80&&px<=NAR.end+80&&y+r>bot&&bot<groundAt(px)-2)hit|=2;}
- for(let ix=0;ix<bm.w;ix+=2){let px=bx+(ix+.5)*bw/bm.w;let [top,bot]=gateEdges(px);
-  for(let iy=0;iy<bm.h;iy+=2){let j=iy*bm.w+ix;if(!(bm.bytes[j>>3]&(128>>(j&7))))continue;let py=by+(iy+.5)*bh/bm.h;
-    if(px>=NAR.x-95&&px<=NAR.end+95&&py<top)hit|=1;
-    if(px>=NAR.x-80&&px<=NAR.end+80&&py>bot&&bot<groundAt(px)-2)hit|=2;
-    if(hit===3)return hit;
-  }
- }return hit;
+// The only solid pixels are those drawn by the rock sprites themselves.
+const solidPixels=new Map();
+function rockPixels(i){
+ if(solidPixels.has(i))return solidPixels.get(i);
+ const im=imgs.puzzleRocks[i],c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+ const t=c.getContext('2d');t.drawImage(im,0,0);const data=t.getImageData(0,0,c.width,c.height).data;
+ const r={w:c.width,h:c.height,data};solidPixels.set(i,r);return r;
 }
-
+function rockHit(i,r,wx,y,solid=()=>true){
+ let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=wx-190*scale,by=y-245*scale,bw=405*scale,bh=447*scale;
+ if(bx+bw<=r.x||bx>=r.x+r.w||by+bh<=r.y||by>=r.y+r.h)return false;
+ const a=rockPixels(i);
+ for(let iy=0;iy<bm.h;iy++){let py=by+(iy+.5)*bh/bm.h,v=Math.floor((py-r.y)*a.h/r.h);if(v<0||v>=a.h)continue;
+  for(let ix=0;ix<bm.w;ix++){let j=iy*bm.w+ix;if(!(bm.bytes[j>>3]&(128>>(j&7))))continue;let px=bx+(ix+.5)*bw/bm.w,u=Math.floor((px-r.x)*a.w/r.w);if(u>=0&&u<a.w&&a.data[(v*a.w+u)*4+3]>100&&solid(px,py))return true;}
+ }return false;
+}
+function gateContact(wx,y){if(wx<NAR.x-350||wx>NAR.end+350)return 0;let [a,b]=gateRocks();return (rockHit(0,a,wx,y)?1:0)|(rockHit(1,b,wx,y)?2:0);}
 function wallFace(y){return ROCK.wall-5+(ROCK.back-ROCK.wall+80)*profileAt(2,(y+135)/875);}
 function puzzleFail(reason,lethal=false){s.speed=0;s.v=0;s.dead=true;finished=true;s.failReason=reason;if(lethal){s.hp=0;s.immune=1.15;}$('message').classList.toggle('show',false);updateUI();}
 function wallCrystals(){let list=[];for(let y=55,i=0;y<groundAt(ROCK.wall)-15;y+=103,i++){let id=6+i%3,im=assets.obstacles[id],w=133,h=w*im.h/im.w;list.push({id,x:wallFace(y)+12,y,w,h});}return list;}
@@ -301,7 +305,7 @@ function grantBonus(b){
  if(b.id==='secret'&&s.puzzle.broken){s.puzzle.phase='tunnel';}
 }
 function touchesBonus(b){
- let scale=SCALE*s.visualSize,bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale,r=55,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i];
+ let scale=SCALE*s.visualSize,bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale,r=44,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i];
  let x0=Math.max(bx,b.x-r),x1=Math.min(bx+bw,b.x+r),y0=Math.max(by,b.y-r),y1=Math.min(by+bh,b.y+r);
  for(let y=y0+1;y<y1;y+=3)for(let x=x0+1;x<x1;x+=3)if((x-b.x)**2+(y-b.y)**2<=r*r&&alphaAt(bm,(x-bx)/bw,(y-by)/bh))return true;
  return false;
@@ -366,7 +370,9 @@ function thirdStep(dt){
  wx=s.dist+X;if(wx>=NAR.end+100)p.gate=true;
  if((!p.broken||s.y<724)&&wallCrystalHit()){puzzleFail('Столкновение с кристаллами.',true);return;}
  // The wall is solid above the cavern opening, not an invisible trigger.
- if(wx+55*scale>=wallFace(s.y)&&wx<ROCK.back&&(!p.broken||s.y<724)&&wx>=ROCK.shaft){puzzleFail('Столкновение с кристаллами.',true);return;}
+ if(wx>=ROCK.shaft&&wx<ROCK.back&&(!p.broken||s.y<724)&&rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},wx,s.y,(px,py)=>!p.broken||py<caveUpper(px))){
+  if(!rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},oldDist+X,s.y,(px,py)=>!p.broken||py<caveUpper(px))){s.dist=oldDist;s.speed=0;}else{s.dist=oldDist;s.y=oldY;s.v=0;s.speed=0;}
+ }
  pickBonuses();
  if(p.broken&&wx>=ROCK.exit){p.phase='outside';}
  if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
@@ -379,58 +385,93 @@ function thirdStep(dt){
 function orb(b){
  const x=b.x-s.dist,y=b.y,age=b.got?s.puzzle.bonusTime-b.pickedAt:-1;
  if(b.hidden||x<-100||x>W+100||y<(s.camY||0)-100||y>(s.camY||0)+H+100||b.got&&(!Number.isFinite(age)||age>=.62))return;
- BonusEffects.draw(ctx,b.kind,x,y,s.puzzle.bonusTime,age);
+ ctx.save();ctx.translate(x,y);ctx.scale(.8,.8);BonusEffects.draw(ctx,b.kind,0,0,s.puzzle.bonusTime,age);ctx.restore();
 }
-// Paint continuous subterranean stone, under the same surface profile that defines landing.
+// Cache a rock-only material, with irregular overlapping strata, in native proportions.
+const softenedGround=new Map();let strata=null,tunnelSurface=null;
+function softGround(i){
+ if(softenedGround.has(i))return softenedGround.get(i);
+ const im=imgs.worldFloor[i],c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+ const g=c.getContext('2d');g.drawImage(im,0,0);
+ const fade=g.createLinearGradient(0,im.height-95,0,im.height);fade.addColorStop(0,'#fff');fade.addColorStop(.4,'#fffffff2');fade.addColorStop(1,'#ffffff00');
+ g.globalCompositeOperation='destination-in';g.fillStyle=fade;g.fillRect(0,0,c.width,c.height);
+ softenedGround.set(i,c);return c;
+}
+function buildStrata(){
+ const c=document.createElement('canvas');c.width=5400;c.height=1000;let g=c.getContext('2d'),im=imgs.cave;
+ g.fillStyle='#353044';g.fillRect(0,0,c.width,c.height);
+ // Crop out the vegetation. Overlap separate rock patches, never mirror them.
+ const crops=[[440,556,655,168],[1510,550,400,174],[0,0,700,140],[740,0,720,140],[1450,0,720,140]];
+ const patches=crops.map(([x,y,w,h])=>{
+  const p=document.createElement('canvas');p.width=w;p.height=h;const t=p.getContext('2d');
+  t.drawImage(im,x,y,w,h,0,0,w,h);
+  t.globalCompositeOperation='destination-in';let f=t.createLinearGradient(0,0,w,0);f.addColorStop(0,'#fff0');f.addColorStop(.17,'#fff');f.addColorStop(.83,'#fff');f.addColorStop(1,'#fff0');t.fillStyle=f;t.fillRect(0,0,w,h);
+  f=t.createLinearGradient(0,0,0,h);f.addColorStop(0,'#fff0');f.addColorStop(.24,'#fff');f.addColorStop(.76,'#fff');f.addColorStop(1,'#fff0');t.fillStyle=f;t.fillRect(0,0,w,h);return p;
+ });
+ for(let row=-1;row<8;row++)for(let col=-2;col<15;col++){
+  const p=patches[mod(row*7+col*3,patches.length)],z=1.48,x=col*390+(row%2)*190;
+  g.drawImage(p,x,row*125-30,p.width*z,p.height*z);
+ }
+ g.fillStyle='#4b354723';g.fillRect(0,0,c.width,c.height);return c;
+}
 function drawSubsoil(){
  if(s.dist+W<ROCK.shaft-650||s.dist>ROCK.exit+850)return;
- const a=s.dist-25,b=s.dist+W+25,end=H+Math.max(0,s.camY)+70,im=imgs.cave;
- ctx.save();ctx.beginPath();ctx.moveTo(a-s.dist,groundAt(a)+12);for(let x=a+10;x<b;x+=10)ctx.lineTo(x-s.dist,groundAt(x)+12);
- ctx.lineTo(b-s.dist,end);ctx.lineTo(a-s.dist,end);ctx.closePath();ctx.clip();
- // One uninterrupted illustrated rock stratum; no repeating squares or surface background beneath it.
- const tile=1800,left=ROCK.shaft-600,th=255;
- ctx.fillStyle='#25263c';ctx.fillRect(a-s.dist,480,b-a,end-480);
- for(let j=Math.floor((a-left)/tile);left+j*tile<b;j++)for(let row=0;590+row*th<end;row++){let x=left+j*tile-s.dist,y=590+row*th;ctx.save();ctx.translate(x+(j%2?tile:0),y+(row%2?th:0));ctx.scale(j%2?-1:1,row%2?-1:1);ctx.drawImage(im,0,500,im.width,224,0,0,tile+.7,th+.7);ctx.restore();}
- ctx.fillStyle='#151a2e66';ctx.fillRect(a-s.dist,590,b-a,end-590);
- let shadow=ctx.createLinearGradient(0,690,0,1330);shadow.addColorStop(0,'#1c1c2a00');shadow.addColorStop(1,'#101522b8');
- ctx.fillStyle=shadow;ctx.fillRect(a-s.dist,690,b-a,640);ctx.restore();
+ const a=s.dist-25,b=s.dist+W+25,end=H+Math.max(0,s.camY)+70;
+ if(!strata)strata=buildStrata();
+ ctx.save();cavePath(a,b,x=>groundAt(x)+12,()=>end);ctx.clip();
+ // One opaque bed under the illustrated surface, including beneath the exit.
+ ctx.fillStyle='#312b40';ctx.fillRect(-25,480,W+50,end-480);
+ ctx.drawImage(strata,ROCK.shaft-1400-s.dist,530);
+ const shade=ctx.createLinearGradient(0,640,0,1260);shade.addColorStop(0,'#17192a00');shade.addColorStop(1,'#141727bb');ctx.fillStyle=shade;ctx.fillRect(-25,640,W+50,Math.max(0,end-640));ctx.restore();
 }
 function caveUpper(x){return x<ROCK.wall||x>ROCK.back+95?groundAt(x)-2:Math.max(groundAt(x)-2,tunnelTop(x));}
 function cavePath(a,b,top,bot){ctx.beginPath();ctx.moveTo(a-s.dist,top(a));
  for(let x=a+5;x<b;x+=5)ctx.lineTo(x-s.dist,top(x));ctx.lineTo(b-s.dist,top(b));ctx.lineTo(b-s.dist,bot(b));
  for(let x=b-5;x>a;x-=5)ctx.lineTo(x-s.dist,bot(x));ctx.lineTo(a-s.dist,bot(a));ctx.closePath();}
-let tunnelSurface=null;
 function buildTunnelArt(){
- // Map each contiguous source column to the world floor/roof curves. Source never restarts.
  const a=ROCK.shaft,b=ROCK.exit,w=b-a,im=imgs.cave;
- const c=document.createElement('canvas');c.width=w;c.height=760;const t=c.getContext('2d');
- for(let i=0;i<w;i+=2){let x=a+i,dw=Math.min(2,w-i),u=i/w*im.width,sw=dw/w*im.width;
-   let ground=groundAt(x)-2,roof=caveUpper(x),floor=tunnelBottom(x);
-   // Paint continuous rock ceiling, interior, then floor in the same column.
-   let roofSrc=205+14*Math.sin(i/120),floorSrc=515+14*Math.sin(i/139+1);
-   if(roof>ground+1)t.drawImage(im,u,0,sw,roofSrc,i,ground-470,dw+.3,roof-ground+.7);
-   if(floor>roof)t.drawImage(im,u,roofSrc,sw,floorSrc-roofSrc,i,roof-470,dw+.3,floor-roof+.7);
-   t.drawImage(im,u,floorSrc,sw,im.height-floorSrc,i,floor-470,dw+.3,Math.max(1,1230-floor));
+ const c=document.createElement('canvas');c.width=w;c.height=820;const t=c.getContext('2d');
+ const z=w/im.width; // Uniform scale in both axes; never stretch the art to fill a slope.
+ // Measured perimeter of the original illustrated cave floor.
+ const floorLine=[440,467,470,474,491,498,482,493,505,508,503,494,463,462,475,491,501,488,479,456,434,433,438];
+ function sourceFloor(u){let v=clamp(u/100,0,floorLine.length-1.001),k=Math.floor(v);return floorLine[k]+(floorLine[k+1]-floorLine[k])*(v-k);}
+ const inner=document.createElement('canvas');inner.width=w;inner.height=820;const g=inner.getContext('2d');
+ g.fillStyle='#123e51';g.fillRect(0,0,w,820);
+ // Distant cavern: fixed aspect ratio; no baked floor is squeezed into the exit.
+ g.drawImage(im,0,-40,w,im.height*z);
+ const mask=document.createElement('canvas');mask.width=w;mask.height=820;let m=mask.getContext('2d');
+ for(let i=0;i<w;i+=2){
+  let x=a+i,dw=Math.min(2,w-i),ground=groundAt(x)-2,roof=caveUpper(x),floor=tunnelBottom(x),u=i/z;
+  // Cut the entrance and passage to the exact physical contours.
+  m.fillStyle='#fff';m.fillRect(i,ground-470,dw+.3,Math.max(0,floor-ground+1));
+  let open=1-Math.min(clamp((x-ROCK.wall)/145,0,1),clamp((ROCK.back+95-x)/215,0,1));
+  if(open>0){g.globalAlpha=open;g.drawImage(im,u,230,dw/z,im.height-230,i,ground-470-28,dw+.3,(im.height-230)*z);g.globalAlpha=1;}
+  if(roof>ground+1){
+   // Roof art uses translations only, preserving individual rocks and roots.
+   const sy=185+12*Math.sin(u/90),yy=roof-470-sy*z;
+   t.drawImage(im,u,0,dw/z,sy+22,i,yy,dw+.3,(sy+22)*z);
+  }
+  // The ramp uses vegetation-free native stone from the middle of the cave.
+  let f=u;
+  f=clamp(f,0,im.width-dw/z);
+  const sy=sourceFloor(f),fh=im.height-sy;
+  t.drawImage(im,f,sy,dw/z,fh,i,floor-470,dw+.3,fh*z);
  }
- // Feather the rock bed gradually into the surrounding stone. The flight area stays fully opaque.
- const alphaMask=document.createElement('canvas');alphaMask.width=w;alphaMask.height=760;const m=alphaMask.getContext('2d');
- for(let i=0;i<w;i+=2){let x=a+i,dw=Math.min(2,w-i),f=tunnelBottom(x)-470,fade=Math.max(15,Math.min(190,(b-x)*.6,(x-a)*1.5));
-   let mask=m.createLinearGradient(0,f,0,f+fade);mask.addColorStop(0,'#fff');mask.addColorStop(.15,'#fff');mask.addColorStop(1,'#ffffff00');
-   m.fillStyle='#fff';m.fillRect(i,0,dw+.2,Math.max(0,f));m.fillStyle=mask;m.fillRect(i,f,dw+.2,fade);
- }t.globalCompositeOperation='destination-in';t.drawImage(alphaMask,0,0);t.globalCompositeOperation='source-over';return c;
+ g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);
+ // Roof and floor overlap the dark cavern, not the forest.
+ g.globalCompositeOperation='source-over';g.drawImage(t,0,0);
+ // Smoothly merge the underground rock into the surrounding material.
+ m.clearRect(0,0,w,820);
+ for(let i=0;i<w;i+=2){let x=a+i,dw=Math.min(2,w-i),top=groundAt(x)-2-470,f=tunnelBottom(x)-470,fade=Math.max(1,Math.min(190,(b-x)*.55,(x-a)*1.5));
+  m.fillStyle='#fff';m.fillRect(i,top,dw+.3,Math.max(0,f-top));
+  const grad=m.createLinearGradient(0,f,0,f+fade);grad.addColorStop(0,'#fff');grad.addColorStop(.14,'#fff');grad.addColorStop(1,'#fff0');m.fillStyle=grad;m.fillRect(i,f,dw+.3,fade);
+ }g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);return inner;
 }
 function drawCave(){
  if(!s.puzzle.broken)return;
  const a=ROCK.shaft,b=ROCK.exit;if(s.dist+W<a||s.dist>b)return;
  if(!tunnelSurface)tunnelSurface=buildTunnelArt();
- // Open only the area between the physical floor and roof, then blend the stone bed into the native landscape below.
- ctx.save();cavePath(a,b,x=>groundAt(x)-3,x=>tunnelBottom(x)+Math.min(190,Math.max(0,(b-x)*.6),Math.max(0,(x-a)*1.5)));ctx.clip();
  ctx.drawImage(tunnelSurface,a-s.dist,470);
- ctx.restore();
- // At the two open ends a soft rock shadow meets the cut rather than a rectangular image border.
- ctx.save();cavePath(a,b,caveUpper,tunnelBottom);ctx.clip();
- const start=ctx.createLinearGradient(a-s.dist,0,a-s.dist+100,0);start.addColorStop(0,'#252137bd');start.addColorStop(1,'#25213700');ctx.fillStyle=start;ctx.fillRect(a-s.dist,550,100,650);
- const end=ctx.createLinearGradient(b-s.dist-110,0,b-s.dist,0);end.addColorStop(0,'#24233400');end.addColorStop(1,'#24233499');ctx.fillStyle=end;ctx.fillRect(b-s.dist-110,550,110,650);ctx.restore();
 }
 function drawPuzzle(){
  if(level!==3)return;let p=s.puzzle,rock=imgs.puzzleRocks;
