@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="flight-3"><title>Лесная долина — непрерывный мир</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="no-freeze-1"><title>Лесная долина — непрерывный мир</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
 .hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(42px,8vw,95px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
@@ -117,6 +117,7 @@ function hitHazards(){if(level===3&&['fall','tunnel'].includes(s.puzzle.phase))r
  }
 }
 function img(src){return new Promise((ok,no)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=no;a.src=src;});}
+async function decodedTile(src){const a=await img(src);if(typeof a.decode==='function')await a.decode().catch(()=>{});return a;}
 function tile(im,offset,y,width,height){let i=Math.floor(offset/width),x=i*width-offset;while(x<W){ctx.save();if(mod(i,2)===1){ctx.translate(x+width,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,width,height);}else ctx.drawImage(im,x,y,width,height);ctx.restore();i++;x+=width;}}
 function draw(){
  if(!ready)return;
@@ -453,7 +454,7 @@ function orb(b){
  ctx.save();ctx.translate(x,y);ctx.scale(.8,.8);BonusEffects.draw(ctx,b.kind,0,0,s.puzzle.bonusTime,age);ctx.restore();
 }
 // Cache a rock-only material, with irregular overlapping strata, in native proportions.
-const softenedGround=new Map();let strata=null,tunnelSurface=null;
+const softenedGround=new Map();
 function softGround(i){
  if(softenedGround.has(i))return softenedGround.get(i);
  const im=imgs.worldFloor[i],c=document.createElement('canvas');c.width=im.width;c.height=im.height;
@@ -462,81 +463,29 @@ function softGround(i){
  g.globalCompositeOperation='destination-in';g.fillStyle=fade;g.fillRect(0,0,c.width,c.height);
  softenedGround.set(i,c);return c;
 }
-function buildStrata(){
- const c=document.createElement('canvas');c.width=5400;c.height=1000;let g=c.getContext('2d'),im=imgs.cave;
- g.fillStyle='#353044';g.fillRect(0,0,c.width,c.height);
- // Crop out the vegetation. Overlap separate rock patches, never mirror them.
- const crops=[[440,556,655,168],[1510,550,400,174],[0,0,700,140],[740,0,720,140],[1450,0,720,140]];
- const patches=crops.map(([x,y,w,h])=>{
-  const p=document.createElement('canvas');p.width=w;p.height=h;const t=p.getContext('2d');
-  t.drawImage(im,x,y,w,h,0,0,w,h);
-  t.globalCompositeOperation='destination-in';let f=t.createLinearGradient(0,0,w,0);f.addColorStop(0,'#fff0');f.addColorStop(.17,'#fff');f.addColorStop(.83,'#fff');f.addColorStop(1,'#fff0');t.fillStyle=f;t.fillRect(0,0,w,h);
-  f=t.createLinearGradient(0,0,0,h);f.addColorStop(0,'#fff0');f.addColorStop(.24,'#fff');f.addColorStop(.76,'#fff');f.addColorStop(1,'#fff0');t.fillStyle=f;t.fillRect(0,0,w,h);return p;
- });
- for(let row=-1;row<8;row++)for(let col=-2;col<15;col++){
-  const p=patches[mod(row*7+col*3,patches.length)],z=1.48,x=col*390+(row%2)*190;
-  g.drawImage(p,x,row*125-30,p.width*z,p.height*z);
- }
- g.fillStyle='#4b354723';g.fillRect(0,0,c.width,c.height);return c;
+// These are pre-rendered from the original terrain layers; tiles stay within
+// mobile texture limits and only on-screen tiles are drawn.
+function drawTerrainTiles(tiles,left,top){
+ let x=Math.round(left);
+ for(const tile of tiles){if(x<W&&x+tile.width>0)ctx.drawImage(tile,x,top);x+=tile.width;}
 }
 function drawSubsoil(){
  if(s.dist+W<ROCK.shaft-650||s.dist>ROCK.exit+850)return;
  const a=s.dist-25,b=s.dist+W+25,end=H+Math.max(0,s.camY)+70;
- if(!strata)strata=buildStrata();
  ctx.save();cavePath(a,b,x=>groundAt(x)+12,()=>end);ctx.clip();
  // One opaque bed under the illustrated surface, including beneath the exit.
  ctx.fillStyle='#312b40';ctx.fillRect(-25,480,W+50,end-480);
- ctx.drawImage(strata,ROCK.shaft-1400-s.dist,530);
+ drawTerrainTiles(imgs.strata,ROCK.shaft-1400-s.dist,530);
  const shade=ctx.createLinearGradient(0,640,0,1260);shade.addColorStop(0,'#17192a00');shade.addColorStop(1,'#141727bb');ctx.fillStyle=shade;ctx.fillRect(-25,640,W+50,Math.max(0,end-640));ctx.restore();
 }
 function caveUpper(x){return x<ROCK.wall||x>ROCK.back+95?groundAt(x)-2:Math.max(groundAt(x)-2,tunnelTop(x));}
 function cavePath(a,b,top,bot){ctx.beginPath();ctx.moveTo(a-s.dist,top(a));
  for(let x=a+5;x<b;x+=5)ctx.lineTo(x-s.dist,top(x));ctx.lineTo(b-s.dist,top(b));ctx.lineTo(b-s.dist,bot(b));
  for(let x=b-5;x>a;x-=5)ctx.lineTo(x-s.dist,bot(x));ctx.lineTo(a-s.dist,bot(a));ctx.closePath();}
-function buildTunnelArt(){
- const a=ROCK.shaft,b=ROCK.exit,w=b-a,im=imgs.cave;
- const c=document.createElement('canvas');c.width=w;c.height=820;const t=c.getContext('2d');
- const z=w/im.width; // Uniform scale in both axes; never stretch the art to fill a slope.
- // Measured perimeter of the original illustrated cave floor.
- const floorLine=[440,467,470,474,491,498,482,493,505,508,503,494,463,462,475,491,501,488,479,456,434,433,438];
- function sourceFloor(u){let v=clamp(u/100,0,floorLine.length-1.001),k=Math.floor(v);return floorLine[k]+(floorLine[k+1]-floorLine[k])*(v-k);}
- const inner=document.createElement('canvas');inner.width=w;inner.height=820;const g=inner.getContext('2d');
- g.fillStyle='#123e51';g.fillRect(0,0,w,820);
- // Distant cavern: fixed aspect ratio; no baked floor is squeezed into the exit.
- g.drawImage(im,0,-40,w,im.height*z);
- const mask=document.createElement('canvas');mask.width=w;mask.height=820;let m=mask.getContext('2d');
- for(let i=0;i<w;i+=2){
-  let x=a+i,dw=Math.min(2,w-i),ground=groundAt(x)-2,roof=caveUpper(x),floor=tunnelBottom(x),u=i/z;
-  // Cut the entrance and passage to the exact physical contours.
-  m.fillStyle='#fff';m.fillRect(i,ground-470,dw+.3,Math.max(0,floor-ground+1));
-  let open=1-Math.min(clamp((x-ROCK.wall)/145,0,1),clamp((ROCK.back+95-x)/215,0,1));
-  if(open>0){g.globalAlpha=open;g.drawImage(im,u,230,dw/z,im.height-230,i,ground-470-28,dw+.3,(im.height-230)*z);g.globalAlpha=1;}
-  if(roof>ground+1){
-   // Roof art uses translations only, preserving individual rocks and roots.
-   const sy=185+12*Math.sin(u/90),yy=roof-470-sy*z;
-   t.drawImage(im,u,0,dw/z,sy+22,i,yy,dw+.3,(sy+22)*z);
-  }
-  // The ramp uses vegetation-free native stone from the middle of the cave.
-  let f=u;
-  f=clamp(f,0,im.width-dw/z);
-  const sy=sourceFloor(f),fh=im.height-sy;
-  t.drawImage(im,f,sy,dw/z,fh,i,floor-470,dw+.3,fh*z);
- }
- g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);
- // Roof and floor overlap the dark cavern, not the forest.
- g.globalCompositeOperation='source-over';g.drawImage(t,0,0);
- // Smoothly merge the underground rock into the surrounding material.
- m.clearRect(0,0,w,820);
- for(let i=0;i<w;i+=2){let x=a+i,dw=Math.min(2,w-i),top=groundAt(x)-2-470,f=tunnelBottom(x)-470,fade=Math.max(1,Math.min(190,(b-x)*.55,(x-a)*1.5));
-  m.fillStyle='#fff';m.fillRect(i,top,dw+.3,Math.max(0,f-top));
-  const grad=m.createLinearGradient(0,f,0,f+fade);grad.addColorStop(0,'#fff');grad.addColorStop(.14,'#fff');grad.addColorStop(1,'#fff0');m.fillStyle=grad;m.fillRect(i,f,dw+.3,fade);
- }g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);return inner;
-}
 function drawCave(){
  if(!s.puzzle.broken)return;
  const a=ROCK.shaft,b=ROCK.exit;if(s.dist+W<a||s.dist>b)return;
- if(!tunnelSurface)tunnelSurface=buildTunnelArt();
- ctx.drawImage(tunnelSurface,a-s.dist,470);
+ drawTerrainTiles(imgs.tunnel,a-s.dist,470);
 }
 function drawPuzzle(){
  if(level!==3)return;let p=s.puzzle,rock=imgs.puzzleRocks;
@@ -571,5 +520,5 @@ $('restart').onclick=()=>{if(ready)reset()};
 $('pause').onclick=()=>{if(ready&&started&&!finished){paused=!paused;last=0;updateUI()}};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(paused){paused=false;last=0;updateUI()}else flap()}}else if(e.code==='Escape'&&started&&!finished){paused=!paused;updateUI()}});
 addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&started&&!finished){paused=true;updateUI()}});
-Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map(v=>img(v.src))),Promise.all(assets.worldTrees.map(img)),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map(img)),img(assets.cave),BonusEffects.ready]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,cave])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,cave};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
+Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map(v=>img(v.src))),Promise.all(assets.worldTrees.map(img)),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map(img)),Promise.all(['strata-0.webp','strata-1.webp','strata-2.webp'].map(decodedTile)),Promise.all(['tunnel-0.webp','tunnel-1.webp'].map(decodedTile)),BonusEffects.ready]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,strata,tunnel])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,strata,tunnel};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
 </script></body></html>
