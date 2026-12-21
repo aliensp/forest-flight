@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="contact-2"><title>Лесная долина — непрерывный мир</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="flight-3"><title>Лесная долина — непрерывный мир</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
 .hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(42px,8vw,95px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
@@ -140,11 +140,21 @@ function draw(){
  if(displayHp!==s.hp){displayHp=s.hp;$('hearts').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart '+(i>=s.hp?'lost':'')+'">♥</span>').join('');}$('hurt').classList.toggle('active',s.immune>.9);
  $('progress').style.width=(100*clamp((s.dist-(level-1)*SECTION)/SECTION,0,1))+'%';
 }
+function flightStats(size){
+ if(size<.8)return {gravity:740,flap:285,cooldown:0,takeoff:285,takeoffGravity:150};
+ if(size<1.5)return {gravity:490,flap:270,cooldown:0,takeoff:240,takeoffGravity:150};
+ if(size<2)return {gravity:800,flap:220,cooldown:.13,takeoff:205,takeoffGravity:190};
+ return {gravity:1020,flap:185,cooldown:.13,takeoff:175,takeoffGravity:205};
+}
 function flap(){if(!ready||paused||finished||cinema)return;if(!started){start();return;}
  if(s.mode==='landing'){s.queued=true;}
  else if(s.mode==='idle'){beginTakeoff();}
- else if(s.mode==='flight'){if(level===3&&s.size>1.5){if(s.heavyFlap>0)return;s.heavyFlap=.42;}s.v=level===3?(s.size<.8?-285:s.size>1.5?-105:-270):-270;}
- else if(s.mode==='takeoff'&&s.i>=15)s.v=Math.min(s.v,level===3&&s.size<.8?-310:-270);
+ else if(s.mode==='flight'){
+  if(level!==3){s.v=-270;return;}
+  const f=flightStats(s.size);if((s.heavyFlap||0)>0)return;
+  s.heavyFlap=f.cooldown;s.v=-f.flap;
+ }
+ else if(s.mode==='takeoff'&&s.i>=15){const f=flightStats(s.size);if(level===3){if((s.heavyFlap||0)>0)return;s.heavyFlap=f.cooldown;s.v=Math.min(s.v,-f.flap);}else s.v=Math.min(s.v,-270);}
 }
 function beginTakeoff(){s.mode='takeoff';s.i=0;s.anim=0;s.phase=0;s.v=0;s.queued=false;}
 function start(){if(!ready)return;started=true;paused=false;finished=false;s.speed=190;s.v=-170;last=0;updateUI();}
@@ -272,23 +282,50 @@ function sideCrystalHit(list){
  }
  return null;
 }
-// The only solid pixels are those drawn by the rock sprites themselves.
-const solidPixels=new Map();
-function rockPixels(i){
- if(solidPixels.has(i))return solidPixels.get(i);
- const im=imgs.puzzleRocks[i],c=document.createElement('canvas');c.width=im.width;c.height=im.height;
- const t=c.getContext('2d');t.drawImage(im,0,0);const data=t.getImageData(0,0,c.width,c.height).data;
- const r={w:c.width,h:c.height,data};solidPixels.set(i,r);return r;
+// Rock collision shares the exact alpha and interior test used for crystals.
+function rockOverlap(i,r,wx,y,solid=()=>true,limit=Infinity){
+ const scale=SCALE*s.visualSize,im=imgs.bird[s.mode==='idle'?'landing':s.mode][s.i];
+ const bx=wx-190*scale,by=y-245*scale,bw=im.width*scale,bh=im.height*scale;
+ const x0=Math.max(bx,r.x),x1=Math.min(bx+bw,r.x+r.w),y0=Math.max(by,r.y),y1=Math.min(by+bh,r.y+r.h);
+ if(x1<=x0||y1<=y0)return 0;
+ const bird=visibleAlpha(im),rock=visibleAlpha(imgs.puzzleRocks[i]),edge=clamp(s.visualSize*3.5,1.8,5),rockEdge=2.5;
+ let area=0;
+ for(let py=y0+1;py<y1;py+=2)for(let px=x0+1;px<x1;px+=2){
+  if(interiorAt(bird,(px-bx)/bw,(py-by)/bh,edge/bw,edge/bh)&&interiorAt(rock,(px-r.x)/r.w,(py-r.y)/r.h,rockEdge/r.w,rockEdge/r.h)&&solid(px,py)){
+   area+=4;if(area>=limit)return area;
+  }
+ }
+ return area;
 }
-function rockHit(i,r,wx,y,solid=()=>true){
- let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=wx-190*scale,by=y-245*scale,bw=405*scale,bh=447*scale;
- if(bx+bw<=r.x||bx>=r.x+r.w||by+bh<=r.y||by>=r.y+r.h)return false;
- const a=rockPixels(i);
- for(let iy=0;iy<bm.h;iy++){let py=by+(iy+.5)*bh/bm.h,v=Math.floor((py-r.y)*a.h/r.h);if(v<0||v>=a.h)continue;
-  for(let ix=0;ix<bm.w;ix++){let j=iy*bm.w+ix;if(!(bm.bytes[j>>3]&(128>>(j&7))))continue;let px=bx+(ix+.5)*bw/bm.w,u=Math.floor((px-r.x)*a.w/r.w);if(u>=0&&u<a.w&&a.data[(v*a.w+u)*4+3]>100&&solid(px,py))return true;}
- }return false;
+const solidTolerance=()=>Math.max(12,Math.round(20*s.visualSize));
+function rockHit(i,r,wx,y,solid=()=>true){let limit=solidTolerance();return rockOverlap(i,r,wx,y,solid,limit)>=limit;}
+function gateOverlap(wx,y,limit=Infinity){
+ if(wx<NAR.x-350||wx>NAR.end+350)return 0;
+ const [a,b]=gateRocks();let n=rockOverlap(0,a,wx,y,()=>true,limit);
+ if(n<limit)n+=rockOverlap(1,b,wx,y,()=>true,limit-n);return n;
 }
-function gateContact(wx,y){if(wx<NAR.x-350||wx>NAR.end+350)return 0;let [a,b]=gateRocks();return (rockHit(0,a,wx,y)?1:0)|(rockHit(1,b,wx,y)?2:0);}
+function gateContact(wx,y){return gateOverlap(wx,y,solidTolerance())>=solidTolerance();}
+function resolveSolid(oldDist,oldY,overlap){
+ const limit=solidTolerance(),wx=s.dist+X,oy=s.y,oldX=oldDist+X;
+ if(overlap(wx,oy,limit)<limit)return;
+ const before=overlap(oldX,oldY),both=overlap(wx,oy);
+ // Animation can change the outline while brushing a rock. Permit a movement
+ // that frees the bird rather than locking it in the current pose.
+ if(before>=limit&&both<before)return;
+ let horizontal=overlap(wx,oldY),vertical=overlap(oldX,oy);
+ if(horizontal<limit){if(oy!==oldY)s.v=0;s.y=oldY;return;}
+ if(vertical<limit){s.dist=oldDist;s.speed=0;return;}
+ // Preserve movement along the surface whenever it improves clearance.
+ if(before>=limit){
+  // If a wingbeat created a contact, gravity/lift must still be able to move
+  // the bird out of it. Equal sampled area is not a reason to reset velocity.
+  const dy=oy-oldY,probe=dy?overlap(oldX,oldY+Math.sign(dy)*3):before;
+  if(dy&&(vertical<=before||probe<before&&vertical<=before+4)){s.dist=oldDist;s.speed=0;return;}
+  if(horizontal<before){s.y=oldY;s.v=0;return;}
+ }
+
+ s.dist=oldDist;s.y=oldY;s.speed=0;s.v=0;
+}
 function wallFace(y){return ROCK.wall-5+(ROCK.back-ROCK.wall+80)*profileAt(2,(y+135)/875);}
 function puzzleFail(reason,lethal=false){s.speed=0;s.v=0;s.dead=true;finished=true;s.failReason=reason;if(lethal){s.hp=0;s.immune=1.15;}$('message').classList.toggle('show',false);updateUI();}
 function wallCrystals(){let list=[];for(let y=55,i=0;y<groundAt(ROCK.wall)-15;y+=103,i++){let id=6+i%3,im=assets.obstacles[id],w=133,h=w*im.h/im.w;list.push({id,x:wallFace(y)+12,y,w,h});}return list;}
@@ -362,7 +399,7 @@ function thirdStep(dt){
  s.immune=Math.max(0,s.immune-dt);const p=s.puzzle;
  s.visualSize+=(s.size-s.visualSize)*Math.min(1,dt*9);if(Math.abs(s.visualSize-s.size)<.005)s.visualSize=s.size;
  s.heavyFlap=Math.max(0,(s.heavyFlap||0)-dt);s.pulse=Math.max(0,s.pulse-dt);p.bonusTime+=dt;if(p.broken)p.breakAge+=dt;
- const scale=s.visualSize,grav=s.size<.8?740:s.size>1.5?1050:490;
+ const scale=s.visualSize,f=flightStats(s.size),grav=f.gravity;
  let oldDist=s.dist,oldY=s.y,oldV=s.v,wx=s.dist+X;
  const underground=p.broken&&wx>=ROCK.shaft-20&&wx<ROCK.exit;
  let floorAt=x=>p.broken&&x>=ROCK.shaft&&x<ROCK.exit?tunnelBottom(x):groundAt(x);
@@ -386,23 +423,22 @@ function thirdStep(dt){
  }else if(s.mode==='idle'){s.speed=0;s.y=floorAt(s.dist+X)-70*scale;}
  else if(s.mode==='takeoff'){
    s.phase+=dt;if(s.i<12){s.y=floorAt(s.dist+X)-70*scale;s.speed=0;}
-   else {s.speed=190*clamp((s.phase-.48)/.45,0,1);s.dist+=s.speed*dt;if(s.v===0)s.v=s.size<.8?-285:s.size>1.5?-105:-240;s.v+=150*dt;s.y+=s.v*dt;}
+   else {s.speed=190*clamp((s.phase-.48)/.45,0,1);s.dist+=s.speed*dt;if(s.v===0)s.v=-f.takeoff;s.v+=f.takeoffGravity*dt;s.y+=s.v*dt;}
+ }
+ // The same frame is used by collision and rendering, even during a wingbeat.
+ if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
+ wx=s.dist+X;
+ if(wx>NAR.x-350&&wx<NAR.end+350)resolveSolid(oldDist,oldY,gateOverlap);
+ wx=s.dist+X;if(wx>=NAR.end+100)p.gate=true;
+ // The giant boulder is solid only where the drawn rock actually remains after the tunnel opens.
+ if(wx>=ROCK.shaft&&wx<ROCK.back+200){
+  const r={x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875};
+  const visible=(px,py)=>!p.broken||py<caveUpper(px);
+  resolveSolid(oldDist,oldY,(x,y,limit)=>rockOverlap(2,r,x,y,visible,limit));
  }
  wx=s.dist+X;
- // Resolve only actual contact with solid rock. No alignment, snapping, or advance along an artificial lane.
- if(wx>NAR.x-220&&wx<NAR.end+240&&gateContact(wx,s.y)){
-    if(!gateContact(oldDist+X,s.y)){s.dist=oldDist;s.speed=0;}
-    else if(!gateContact(wx,oldY)){s.y=oldY;s.v=0;}
-    else {s.dist=oldDist;s.y=oldY;s.v=0;s.speed=0;}
- }
- wx=s.dist+X;if(wx>=NAR.end+100)p.gate=true;
- // The wall is solid above the cavern opening, not an invisible trigger.
- if(wx>=ROCK.shaft&&wx<ROCK.back&&(!p.broken||s.y<724)&&rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},wx,s.y,(px,py)=>!p.broken||py<caveUpper(px))){
-  if(!rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},oldDist+X,s.y,(px,py)=>!p.broken||py<caveUpper(px))){s.dist=oldDist;s.speed=0;}else{s.dist=oldDist;s.y=oldY;s.v=0;s.speed=0;}
- }
  pickBonuses();
  if(p.broken&&wx>=ROCK.exit){p.phase='outside';}
- if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
  const contact=gateCrystalHit()||((!p.broken||s.y<724)&&wallCrystalHit());
  if(contact){s.lastImpact=contact;puzzleFail('Столкновение с кристаллами.',true);return;}
  const camTarget=p.broken&&wx<ROCK.exit?clamp(s.y-350,0,520):0;
