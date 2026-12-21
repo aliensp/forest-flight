@@ -15,7 +15,7 @@ function trail(g,x,y,x2,y2,w,i,a){const q=g.createLinearGradient(x,y,x2,y2);q.ad
 function ring(g,r,i,a,start=0,end=TAU,width=.8){g.beginPath();g.arc(0,0,r,start,end);g.strokeStyle=rgba(i,a);g.lineWidth=width;g.stroke()}
 function draw(g,kind,x,y,t,pickup=-1){
 const i=types[kind];if(i===undefined||!images[i]||pickup>=.62)return;
-const scale=.43;g.save();g.translate(x,y);g.scale(scale,scale);
+const scale=.68;g.save();g.translate(x,y);g.scale(scale,scale);
 let active=pickup>=0&&pickup<.62;
 let alpha=1,burstScale=1;
 if(active){alpha=pickup<.38?1-ease(pickup/.38):0;burstScale=pickup<.38?1+.13*Math.sin(pickup/.38*PI):.8+.2*ease((pickup-.38)/.57)}
