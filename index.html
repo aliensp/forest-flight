@@ -232,11 +232,36 @@ function gateCrystals(){
 }
 function drawGateCrystals(){for(const o of gateCrystals()){let x=o.x-s.dist;if(x+10<0||x-o.h>W)continue;ctx.save();ctx.translate(x,o.y);ctx.rotate(-Math.PI/2);ctx.drawImage(imgs.obstacles[o.id],-o.w/2,-o.h,o.w,o.h);ctx.restore();}}
 function gateCrystalHit(){return sideCrystalHit(gateCrystals());}
-function sideCrystalHit(list){let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale;
- for(const o of list){if(bx+bw<o.x-o.h||bx>o.x||by+bh<o.y-o.w/2||by>o.y+o.w/2)continue;
-  for(let y=Math.max(by,o.y-o.w/2)+1;y<Math.min(by+bh,o.y+o.w/2);y+=2)for(let x=Math.max(bx,o.x-o.h)+1;x<Math.min(bx+bw,o.x);x+=2)
-   if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(assets.obstacles[o.id].mask,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h))return true;
- }return false;
+// Use full-resolution visible sprite alpha, not the coarse collision grid.
+// The inverse transform below is exactly the one used by drawGateCrystals/drawWallCrystals.
+const visibleAlphaCache=new WeakMap();
+function visibleAlpha(im){
+ let a=visibleAlphaCache.get(im);if(a)return a;
+ const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+ const g=c.getContext('2d');g.drawImage(im,0,0);const rgba=g.getImageData(0,0,c.width,c.height).data;
+ const data=new Uint8Array(c.width*c.height);for(let i=0;i<data.length;i++)data[i]=rgba[4*i+3];
+ a={w:c.width,h:c.height,data};visibleAlphaCache.set(im,a);return a;
+}
+function opaqueAt(a,u,v){
+ if(u<0||u>=1||v<0||v>=1)return false;
+ return a.data[Math.floor(v*a.h)*a.w+Math.floor(u*a.w)]>=200;
+}
+function sideCrystalHit(list){
+ const scale=SCALE*s.visualSize,im=imgs.bird[s.mode==='idle'?'landing':s.mode][s.i];
+ const bx=s.dist+s.x-190*scale,by=s.y-245*scale,bw=im.width*scale,bh=im.height*scale;
+ for(const o of list){
+  const left=Math.max(bx,o.x-o.h),right=Math.min(bx+bw,o.x),top=Math.max(by,o.y-o.w/2),bottom=Math.min(by+bh,o.y+o.w/2);
+  if(right<=left||bottom<=top)continue;
+  const bird=visibleAlpha(im),crystal=visibleAlpha(imgs.obstacles[o.id]);
+  let area=0;
+  // A single antialiased edge pixel must not kill the bird.
+  for(let y=top+.5;y<bottom;y+=1)for(let x=left+.5;x<right;x+=1){
+   if(opaqueAt(bird,(x-bx)/bw,(y-by)/bh)&&opaqueAt(crystal,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h)){
+    if(++area>=8)return true;
+   }
+  }
+ }
+ return false;
 }
 // The only solid pixels are those drawn by the rock sprites themselves.
 const solidPixels=new Map();
@@ -259,12 +284,7 @@ function wallFace(y){return ROCK.wall-5+(ROCK.back-ROCK.wall+80)*profileAt(2,(y+
 function puzzleFail(reason,lethal=false){s.speed=0;s.v=0;s.dead=true;finished=true;s.failReason=reason;if(lethal){s.hp=0;s.immune=1.15;}$('message').classList.toggle('show',false);updateUI();}
 function wallCrystals(){let list=[];for(let y=55,i=0;y<groundAt(ROCK.wall)-15;y+=103,i++){let id=6+i%3,im=assets.obstacles[id],w=133,h=w*im.h/im.w;list.push({id,x:wallFace(y)+12,y,w,h});}return list;}
 function drawWallCrystals(){for(const o of wallCrystals()){let x=o.x-s.dist;if(x+10<0||x-o.h>W)continue;ctx.save();ctx.translate(x,o.y);ctx.rotate(-Math.PI/2);ctx.drawImage(imgs.obstacles[o.id],-o.w/2,-o.h,o.w,o.h);ctx.restore();}}
-function wallCrystalHit(){let scale=SCALE*s.visualSize,bm=assets.birdMasks[s.mode==='idle'?'landing':s.mode][s.i],bx=s.dist+X-190*scale,by=s.y-245*scale,bw=405*scale,bh=447*scale;
- for(const o of wallCrystals()){if(bx+bw<o.x-o.h||bx>o.x||by+bh<o.y-o.w/2||by>o.y+o.w/2)continue;
-  for(let y=Math.max(by,o.y-o.w/2)+2;y<Math.min(by+bh,o.y+o.w/2);y+=3)for(let x=Math.max(bx,o.x-o.h)+2;x<Math.min(bx+bw,o.x);x+=3)
-   if(alphaAt(bm,(x-bx)/bw,(y-by)/bh)&&alphaAt(assets.obstacles[o.id].mask,(o.y-y+o.w/2)/o.w,(x-o.x+o.h)/o.h))return true;
- }return false;
-}
+function wallCrystalHit(){return sideCrystalHit(wallCrystals());}
 const SIZE_STEPS=[.48,1,1.65,2.55];
 function puzzleState(){return {phase:'surface',gate:false,broken:false,breakAge:0,bonusTime:0,waiting:'',bonuses:[
  {id:'small',x:B3+1510,y:378,kind:'shrink',label:'Уменьшение'},
@@ -361,14 +381,12 @@ function thirdStep(dt){
  }
  wx=s.dist+X;
  // Resolve only actual contact with solid rock. No alignment, snapping, or advance along an artificial lane.
- if(gateCrystalHit()){puzzleFail('Столкновение с кристаллами.',true);return;}
  if(wx>NAR.x-220&&wx<NAR.end+240&&gateContact(wx,s.y)){
     if(!gateContact(oldDist+X,s.y)){s.dist=oldDist;s.speed=0;}
     else if(!gateContact(wx,oldY)){s.y=oldY;s.v=0;}
     else {s.dist=oldDist;s.y=oldY;s.v=0;s.speed=0;}
  }
  wx=s.dist+X;if(wx>=NAR.end+100)p.gate=true;
- if((!p.broken||s.y<724)&&wallCrystalHit()){puzzleFail('Столкновение с кристаллами.',true);return;}
  // The wall is solid above the cavern opening, not an invisible trigger.
  if(wx>=ROCK.shaft&&wx<ROCK.back&&(!p.broken||s.y<724)&&rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},wx,s.y,(px,py)=>!p.broken||py<caveUpper(px))){
   if(!rockHit(2,{x:ROCK.wall-5,y:-135,w:ROCK.back-ROCK.wall+80,h:875},oldDist+X,s.y,(px,py)=>!p.broken||py<caveUpper(px))){s.dist=oldDist;s.speed=0;}else{s.dist=oldDist;s.y=oldY;s.v=0;s.speed=0;}
@@ -376,6 +394,7 @@ function thirdStep(dt){
  pickBonuses();
  if(p.broken&&wx>=ROCK.exit){p.phase='outside';}
  if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
+ if(gateCrystalHit()||((!p.broken||s.y<724)&&wallCrystalHit())){puzzleFail('Столкновение с кристаллами.',true);return;}
  const camTarget=p.broken&&wx<ROCK.exit?clamp(s.y-350,0,520):0;
  s.camY+=(camTarget-s.camY)*Math.min(1,dt*5.5);if(Math.abs(s.camY-camTarget)<.2)s.camY=camTarget;
  hitHazards();if(s.dead)return;
