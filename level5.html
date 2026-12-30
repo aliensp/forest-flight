@@ -1,27 +1,36 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="forest-flight-level5-1"><title>Лесная долина — непрерывный мир</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="forest-flight-level7-1"><title>Лесная долина — непрерывный мир</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
-.hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(42px,8vw,95px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}#speedReadout{position:absolute;top:clamp(47px,7vw,85px);left:50%;transform:translateX(-50%);padding:4px 12px;color:#ffe9b7;background:#17323cd9;border:1px solid #ffd78b88;border-radius:20px;font-size:clamp(11px,1.8vw,20px);font-weight:600;pointer-events:none;white-space:nowrap}#speedReadout[hidden]{display:none}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="sound" aria-label="Выключить звук" title="Звук">♪</button><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="speedReadout" hidden></div><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button><button id="level4" class="secondary" aria-pressed="false">4</button><button id="level5" class="secondary" aria-pressed="false">5</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
+.hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(30px,7vw,80px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}#speedReadout{position:absolute;top:clamp(47px,7vw,85px);left:50%;transform:translateX(-50%);padding:4px 12px;color:#ffe9b7;background:#17323cd9;border:1px solid #ffd78b88;border-radius:20px;font-size:clamp(11px,1.8vw,20px);font-weight:600;pointer-events:none;white-space:nowrap}#speedReadout[hidden]{display:none}#stage.finale .top,#stage.finale #flap,#stage.finale #speedReadout{visibility:hidden}#stage.finale .overlay{place-items:end center;padding-bottom:3vh}#stage.finale .panel{max-width:min(95%,760px);padding:clamp(12px,2vw,24px)}#stage.finale #message{max-width:85%;text-align:center}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="sound" aria-label="Выключить звук" title="Звук">♪</button><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="speedReadout" hidden></div><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button><button id="level4" class="secondary" aria-pressed="false">4</button><button id="level5" class="secondary" aria-pressed="false">5</button><button id="level6" class="secondary" aria-pressed="false">6</button><button id="level7" class="secondary" aria-pressed="false">7</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
 <script src="assets.js"></script>
 <script src="level4-ground-profile.js"></script>
 <script src="level5-ground-profile.js"></script>
 <script src="bonus-effects.js?v=2"></script>
-<script src="game-audio.js?v=3"></script>
+<script src="game-audio.js?v=4"></script>
 <script>
 'use strict';
-const W=1280,H=720,X=330,SECTION=11400,END=34200,SCALE=.46;
+const W=1280,H=720,X=330,SECTION=11400,END=79800,SCALE=.46,MAX_LEVEL=7;
 const $=id=>document.getElementById(id),ctx=$('canvas').getContext('2d',{alpha:false});
 // Composite the distant landscape at integer source coordinates before applying
 // screen scaling. This eliminates subpixel cracks between adjoining tiles.
 const farCanvas=document.createElement('canvas');farCanvas.width=W;farCanvas.height=H;
 const farCtx=farCanvas.getContext('2d',{alpha:false});
 let lastFarOffset=NaN;
+const bgBlendCache=new WeakMap();
+function farBlend(im,x,overlap){
+ if(x>=W||x+im.width<=0)return;
+ let layer=bgBlendCache.get(im);
+ if(!layer){layer=document.createElement('canvas');layer.width=im.width;layer.height=im.height;const g=layer.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='destination-in';const fade=g.createLinearGradient(0,0,overlap,0);fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=fade;g.fillRect(0,0,layer.width,layer.height);bgBlendCache.set(im,layer)}
+ farCtx.drawImage(layer,x,0);
+}
 function farLandscape(offset){
  if(offset!==lastFarOffset){
   farCtx.setTransform(1,0,0,1,0,0);farCtx.fillStyle='#132936';farCtx.fillRect(0,0,W,H);
   for(let j=0;j<imgs.worldBg.length;j++){let im=imgs.worldBg[j],x=assets.worldBg[j].x-offset;if(x+im.width>0&&x<W)farCtx.drawImage(im,x,0);}
   if(imgs.bg4){let x=7280-offset;if(x<W&&x+imgs.bg4.width>0)farCtx.drawImage(imgs.bg4,x,0);}
   if(imgs.bg5){let x=8450-offset;if(x<W&&x+imgs.bg5.width>0)farCtx.drawImage(imgs.bg5,x,0);}
+  if(imgs.bg6)farBlend(imgs.bg6,10300-offset,400);
+  if(imgs.bg7)farBlend(imgs.bg7,10300+imgs.bg6.width-340-offset,340);
   lastFarOffset=offset;
  }
  ctx.drawImage(farCanvas,0,0,W,H);
@@ -31,9 +40,13 @@ function resizeRender(){const canvas=$('canvas'),r=canvas.getBoundingClientRect(
 let imgs={},ready=false,paused=false,started=false,finished=false,last=0;
 if(typeof window!=="undefined"){resizeRender();window.addEventListener("resize",resizeRender);}
 let s={},hazards=[],branches=[],displayHp=-1,level=1,cinema=null;
-function reset(n=level){globalThis.ForestAudio?.reset();level=n;cinema=null;s={size:1,visualSize:1,camY:0,pulse:0,puzzle:puzzleState(),speedMode:speedState(),flock:flockState(),x:X,dist:(level-1)*SECTION,y:390,v:0,speed:0,mode:'flight',i:8,anim:0,phase:0,landFrom:0,queued:false,hp:3,immune:0,dead:false,hit:new Set()};finished=false;paused=false;started=false;last=0;$('message').classList.toggle('show',false);if(level===4)movingVines();updateUI();draw();}
+function reset(n=level){globalThis.ForestAudio?.reset();$('stage').classList.toggle('finale',false);level=n;cinema=null;s={size:1,visualSize:1,camY:0,pulse:0,puzzle:puzzleState(),speedMode:speedState(),flock:flockState(),x:X,dist:(level-1)*SECTION,y:390,v:0,speed:0,mode:'flight',i:8,anim:0,phase:0,landFrom:0,queued:false,hp:3,immune:0,dead:false,hit:new Set()};finished=false;paused=false;started=false;last=0;$('message').classList.toggle('show',false);if(level===4)movingVines();updateUI();draw();}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mod=(v,n)=>((v%n)+n)%n;
-function groundAt(world){let i=Math.max(0,Math.round(world+130));return i<assets.groundWorld.length?assets.groundWorld[i]:i<48800?level4Ground[clamp(i-assets.groundWorld.length,0,level4Ground.length-1)]:level5Ground[clamp(i-48800,0,level5Ground.length-1)];}
+// The approved HD ground tiles continue along a mirrored, edge-matched chain.
+// The new landscape and obstacle arrangement are independent of these terrain materials.
+const EXTRA_FLOOR=Array.from({length:7},(_,i)=>({set:5,id:6-i,flip:true})).concat(Array.from({length:8},(_,i)=>({set:4,id:7-i,flip:true})));
+function groundAt(world){let i=Math.max(0,Math.round(world+130));if(i<assets.groundWorld.length)return assets.groundWorld[i];if(i<48800)return level4Ground[clamp(i-assets.groundWorld.length,0,level4Ground.length-1)];if(i<60000)return level5Ground[i-48800];
+ let j=clamp(Math.floor((i-60000)/1600),0,EXTRA_FLOOR.length-1),t=EXTRA_FLOOR[j],u=clamp(i-60000-j*1600,0,1599);return(t.set===5?level5Ground:level4Ground)[t.id*1600+(t.flip?1599-u:u)];}
 function surface(){return groundAt(s.dist+X+15);}
 function unpack(m){m.bytes=Uint8Array.from(atob(m.bits),c=>c.charCodeAt(0));return m;}
 function alphaAt(m,u,v){if(u<0||u>=1||v<0||v>=1)return false;let j=Math.floor(v*m.h)*m.w+Math.floor(u*m.w);return (m.bytes[j>>3]&(128>>(j&7)))!==0;}
@@ -122,7 +135,7 @@ function placeTraining(){
  hanging(12,wx(5),226);hanging(15,wx(12),225);
  hazards.sort((a,b)=>a.x-b.x);branches.sort((a,b)=>a.x-b.x);
 }
-function placeHazards(){hazards=[];branches=[];placeSimple();placeTraining();placePuzzle();placeThirdHazards();placeFourthHazards();placeFifthHazards();hazards.sort((a,b)=>a.x-b.x);branches.sort((a,b)=>a.x-b.x);}
+function placeHazards(){hazards=[];branches=[];placeSimple();placeTraining();placePuzzle();placeThirdHazards();placeFourthHazards();placeFifthHazards();placeLaterHazards(6);placeLaterHazards(7);hazards.sort((a,b)=>a.x-b.x);branches.sort((a,b)=>a.x-b.x);}
 function hitHazards(){if(level===3&&['fall','tunnel'].includes(s.puzzle.phase))return;
  if(s.hp<=0)return;const birdKey=s.mode==='idle'?'landing':s.mode,bm=assets.birdMasks[birdKey][s.i];
  let bs=SCALE*(s.visualSize||1),bx=s.dist+X-190*bs,by=s.y-245*bs,bw=405*bs,bh=447*bs;
@@ -142,13 +155,14 @@ async function decodedTile(src){const a=await img(src);if(typeof a.decode==='fun
 function tile(im,offset,y,width,height){let i=Math.floor(offset/width),x=i*width-offset;while(x<W){ctx.save();if(mod(i,2)===1){ctx.translate(x+width,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,width,height);}else ctx.drawImage(im,x,y,width,height);ctx.restore();i++;x+=width;}}
 function draw(){
  if(!ready)return;
+ if(s.story){drawFinale();return;}
  ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
  ctx.fillStyle="#132936";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,-(s.camY||0));
  
  // Snap only contiguous image layers to the same pixel grid to prevent fractional-edge seams.
  const farOffset=Math.round(110+s.dist*.16),treeOffset=460+s.dist*.48,floorOffset=Math.round(130+s.dist);
  farLandscape(farOffset);
- for(const t of [...assets.treeLayout,...L4_TREES,...L5_TREES]){
+ for(const t of [...assets.treeLayout,...L4_TREES,...L5_TREES,...LATER_TREES]){
   let x=t.x-treeOffset;if(x+t.w<=0||x>=W)continue;
   if(t.id===0){
     // The opening panorama consists of three distinct trunks. Draw each HD sprite
@@ -164,6 +178,7 @@ function draw(){
 
  for(let j=0;j<imgs.floor4.length;j++){let x=36000+j*1600-floorOffset;if(x+1600>0&&x<W)ctx.drawImage(imgs.floor4[j],x,assets.worldFloorY,1600,350);}
  for(let j=0;j<imgs.floor5.length;j++){let x=48800+j*1600-floorOffset;if(x+1600>0&&x<W)ctx.drawImage(imgs.floor5[j],x,assets.worldFloorY,1600,350);}
+ for(let j=0;j<EXTRA_FLOOR.length;j++){let x=60000+j*1600-floorOffset;if(x+1600<=0||x>=W)continue;const t=EXTRA_FLOOR[j],im=(t.set===5?imgs.floor5:imgs.floor4)[t.id];ctx.save();if(t.flip){ctx.translate(x+1600,0);ctx.scale(-1,1);ctx.drawImage(im,0,assets.worldFloorY,1600,350)}else ctx.drawImage(im,x,assets.worldFloorY,1600,350);ctx.restore();}
  drawMovingVines();
  // Branches are attached to the near plane and recur with wide open spaces.
  for(const b of branches){let x=b.x-s.dist;if(x+b.w>=0&&x<W)ctx.drawImage(imgs.branches[b.i],x,b.y,b.w,b.h);}
@@ -175,8 +190,9 @@ function draw(){
  let bs=SCALE*(s.visualSize||1);if(s.x-190*bs<W&&s.x+(405-190)*bs>0)ctx.drawImage(im,s.x-190*bs,s.y-245*bs,im.width*bs,im.height*bs);ctx.restore();}
  if(s.dead&&s.lastImpact){const x=s.lastImpact.x-s.dist,y=s.lastImpact.y;ctx.save();ctx.strokeStyle='#ffdf84';ctx.lineWidth=3;ctx.shadowColor='#ff431d';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ff6c38';ctx.beginPath();ctx.arc(x,y,3.8,0,Math.PI*2);ctx.fill();ctx.restore();}
  ctx.restore();
+ if(cinema?.kind==='nest'&&!s.story&&cinema.t>.50){ctx.fillStyle='rgba(12,30,38,'+clamp((cinema.t-.50)/.35,0,1)+')';ctx.fillRect(0,0,W,H);}
  if(displayHp!==s.hp){displayHp=s.hp;$('hearts').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart '+(i>=s.hp?'lost':'')+'">♥</span>').join('');}$('hurt').classList.toggle('active',s.immune>.9);
- const readout=$('speedReadout');readout.hidden=(level!==4&&level!==5)||!started||finished;readout.textContent=level===4?['Медленно ×0,47','Обычная скорость','Быстро ×2,21'][s.speedMode.tier]:level===5?(flockActive()?(s.flock.phase==='merge'?'Объединение…':'Стая · 5 птиц'):'Одна птица'):'';
+ const readout=$('speedReadout');readout.hidden=level<4||!started||finished;readout.textContent=level===4?['Медленно ×0,47','Обычная скорость','Быстро ×2,21'][s.speedMode.tier]:level===5?(flockActive()?(s.flock.phase==='merge'?'Объединение…':'Стая · 5 птиц'):'Одна птица'):level>=6?(flockActive()?'Стая · 5 птиц':s.size<.8?'Маленькая птица':s.size>1.5?'Большая птица':['Медленно ×0,47','Обычная скорость','Быстро ×2,21'][s.speedMode.tier]):'';
  $('progress').style.width=(100*clamp((s.dist-(level-1)*SECTION)/SECTION,0,1))+'%';
 }
 function flightStats(size){
@@ -191,23 +207,23 @@ function flap(){if(!ready||paused||finished||cinema)return;if(!started){start();
  if(s.mode==='landing'){s.queued=true;}
  else if(s.mode==='idle'){beginTakeoff();}
  else if(s.mode==='flight'){
-  if(level!==3){s.v=-270;return;}
+  if(level!==3&&level<6){s.v=-270;return;}
   const f=flightStats(s.size);if((s.heavyFlap||0)>0)return;
   s.heavyFlap=f.cooldown;s.v=-f.flap;
  }
- else if(s.mode==='takeoff'&&s.i>=15){const f=flightStats(s.size);if(level===3){if((s.heavyFlap||0)>0)return;s.heavyFlap=f.cooldown;s.v=Math.min(s.v,-f.flap);}else s.v=Math.min(s.v,-270);}
+ else if(s.mode==='takeoff'&&s.i>=15){const f=flightStats(s.size);if(level===3||level>=6){if((s.heavyFlap||0)>0)return;s.heavyFlap=f.cooldown;s.v=Math.min(s.v,-f.flap);}else s.v=Math.min(s.v,-270);}
 }
 function beginTakeoff(){s.mode='takeoff';s.i=0;s.anim=0;s.phase=0;s.v=0;s.queued=false;}
 function start(){if(!ready)return;globalThis.ForestAudio?.unlock();started=true;paused=false;finished=false;s.speed=190;s.v=-170;last=0;updateUI();}
 function updateUI(){let o=$('overlay');o.hidden=ready&&started&&!paused&&!finished;
  const won=finished&&!s.dead;
  $('panel').classList.toggle('result',won);
- $('headline').textContent=finished?(s.dead?'Попробуй ещё раз':'Уровень '+level+' пройден!'):paused?'Пауза':'Лесная долина · Уровень '+level;
- $('subtitle').textContent=!ready?'Загрузка…':finished?(s.dead?(s.failReason||'Закончилось здоровье.'):level<5?'':'Следующий уровень пока в разработке.'):paused?'':'Касайся экрана для взмаха · обходи препятствия';
+ $('headline').textContent=finished?(s.dead?'Попробуй ещё раз':(level===MAX_LEVEL?'Путешествие завершено!':'Уровень '+level+' пройден!')):paused?'Пауза':'Лесная долина · Уровень '+level;
+ $('subtitle').textContent=!ready?'Загрузка…':finished?(s.dead?(s.failReason||'Закончилось здоровье.'):level<MAX_LEVEL?'':STORY_END):paused?'':'Касайся экрана для взмаха · обходи препятствия';
  $('repeat').hidden=!won;$('repeat').disabled=!won;$('levelSelect').hidden=!ready||started; $('menu').hidden=!ready||!started||(!paused&&!finished);
- for(let n=1;n<=5;n++)$('level'+n).setAttribute('aria-pressed',String(n===level));
- $('start').disabled=!ready||(won&&level===5);
- $('start').textContent=finished?(s.dead?'Повторить':'Продолжить'):paused?'Продолжить':'Начать полёт';
+ for(let n=1;n<=MAX_LEVEL;n++)$('level'+n).setAttribute('aria-pressed',String(n===level));
+ $('start').disabled=!ready;
+ $('start').textContent=finished?(s.dead?'Повторить':level===MAX_LEVEL?'В меню':'Продолжить'):paused?'Продолжить':'Начать полёт';
  $('pause').textContent=paused?'▶':'Ⅱ';
  $('flap').style.visibility=cinema||won?'hidden':'visible';
 }
@@ -225,6 +241,7 @@ function beginEntry(){
 function cinematicStep(dt){
  const c=cinema;c.t+=dt;
  s.anim+=dt;while(s.anim>=.04){s.anim-=.04;s.i=(s.i+1)%17;}
+ if(c.kind==='nest'){nestStep(dt,c);return;}
  if(c.kind==='exit'){
    let p=clamp(c.t/c.brake,0,1);
    // Exact stopping point with zero terminal velocity; the slope starts at flight speed.
@@ -252,6 +269,7 @@ function step(dt){
  if(level===3){thirdStep(dt);return;}
  if(level===4){fourthStep(dt);return;}
  if(level===5){fifthStep(dt);return;}
+ if(level>=6){laterStep(dt);return;}
  s.immune=Math.max(0,s.immune-dt);
  // No horizontal braking occurs until actual contact with the terrain.
  if(s.mode==='flight'){
@@ -547,7 +565,7 @@ function drawPuzzle(){
  for(const b of p.bonuses)orb(b);
 }
 
-function tick(t){let dt=last?Math.min(.04,(t-last)/1000):0;last=t;step(dt);globalThis.ForestAudio?.sync({level,started,paused,finished,dead:s.dead,hp:s.hp,mode:s.mode,wings:flockActive()&&!cinema?s.flock.birds.map(b=>({id:b.id,mode:b.mode,frame:b.i,size:b.scale,alpha:b.alpha})): [{id:'single',mode:s.mode,frame:s.i,size:s.visualSize||1,alpha:1}]});draw();requestAnimationFrame(tick);}
+function tick(t){let dt=last?Math.min(.04,(t-last)/1000):0;last=t;step(dt);globalThis.ForestAudio?.sync({level,started,paused,finished,dead:s.dead,hp:s.hp,mode:s.mode,wings:flockActive()&&!cinema?s.flock.birds.map(b=>({id:b.id,mode:b.mode,frame:b.i,size:b.scale,alpha:b.alpha})): [{id:'single',mode:s.mode,frame:s.story?.frame??s.i,size:s.visualSize||1,alpha:1}]});draw();requestAnimationFrame(tick);}
 $('canvas').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
 $('flap').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
 const B4=SECTION*3, SPEED_STEPS=[90,190,420];
@@ -561,7 +579,7 @@ const L4_VINE_GROUPS=[
  {id:1,trigger:8210,open:3.45,period:7.05,centers:[8520,8835,9150,9465]}
 ];
 function speedState(){return {tier:1,t:0,groups:[null,null],bonuses:L4_BONUS_PLAN.map(([x,y,kind,id])=>({x:B4+x,y,kind,id})),notice:'',noticeUntil:0};}
-function speedTarget(){return level===4?SPEED_STEPS[s.speedMode.tier]:190;}
+function speedTarget(){return level===4||level>=6?SPEED_STEPS[s.speedMode.tier]:190;}
 function placeFourthHazards(){
  const random=rng(4016),reserved=[...L4_VINE_GROUPS.flatMap(g=>g.centers),5100,6060];
  const addGround=(rel,id,top=null,w=155)=>{
@@ -624,7 +642,7 @@ function pickSpeedBonuses(){
  }
 }
 function drawSpeedWind(){
- if(level!==4||!started||finished||s.mode!=='flight'||s.speed<235)return;
+ if((level!==4&&level<6)||!started||finished||s.mode!=='flight'||s.speed<235)return;
  const intensity=clamp((s.speed-235)/185,0,1),t=s.speedMode.t;
  ctx.save();ctx.lineCap='round';ctx.lineWidth=1.6;
  for(let j=0;j<20;j++){const x=mod(j*287-t*(590+j%3*96),W+150)-75,y=94+mod(j*137,490);
@@ -682,8 +700,8 @@ const L4_TREES=[{id:2,x:20065,w:1010,h:795,y:-50},{id:4,x:21190,w:790,h:815,y:-7
 const B5=SECTION*4, FLOCK_SIZE=.48;
 const FLOCK_SLOTS=[[0,-9],[-91,-30],[-60,37],[59,-34],[99,20]];
 const L5_BONUSES=[[1000,375,'split','split-one'],[4130,355,'merge','merge-one'],[7000,370,'split','split-two'],[10080,354,'merge','merge-two']];
-function flockState(){return {phase:'single',t:0,age:0,birds:[],notice:'',noticeUntil:0,exitOffsets:null,bonuses:L5_BONUSES.map(([x,y,kind,id])=>({x:B5+x,y,kind,id}))};}
-function flockActive(){return level===5&&s.flock&&s.flock.birds.length>0;}
+function flockState(){return {phase:'single',t:0,age:0,birds:[],notice:'',noticeUntil:0,exitOffsets:null,bonuses:(level>=6?LATER_BONUS[level]:L5_BONUSES).map(([x,y,kind,id])=>({x:(level>=6?(level-1)*SECTION:B5)+x,y,kind,id}))};}
+function flockActive(){return level>=5&&s.flock&&s.flock.birds.length>0;}
 function meanBirds(birds){return {x:birds.reduce((a,b)=>a+b.wx,0)/birds.length,y:birds.reduce((a,b)=>a+b.y,0)/birds.length,v:birds.reduce((a,b)=>a+b.v,0)/birds.length};}
 function fleetStart(){
  const m=s.flock;if(flockActive())return false;
@@ -727,8 +745,8 @@ function fleetPhysics(dt){
    if(d<70&&d>.01){const f=(70-d)*6;repelX+=dx/d*f;repelY+=dy/d*f;}
   }
   if(b.mode==='flight'){
-   const ax=(avg.x+tx-b.wx)*(merge?25:5.2)+(190-b.speed)*(merge?7:4.5)+repelX;
-   b.speed=clamp(b.speed+ax*dt,merge?20:65,merge?375:315);b.wx+=b.speed*dt;
+   const ax=(avg.x+tx-b.wx)*(merge?25:5.2)+(speedTarget()-b.speed)*(merge?7:4.5)+repelX;
+   b.speed=clamp(b.speed+ax*dt,merge?20:45,level>=6?560:merge?375:315);b.wx+=b.speed*dt;
    const ay=(avg.y+ty-b.y)*(merge?22:6.5)+(avg.v-b.v)*(merge?6:3.1)+repelY*.65;
    b.v+=(740+clamp(ay,-310,310))*dt;b.y+=b.v*dt;
    if(b.y<119*b.scale){b.y=119*b.scale;b.v=Math.max(0,b.v);}
@@ -741,7 +759,7 @@ function fleetPhysics(dt){
   else if(b.mode==='takeoff'){
    b.phase+=dt;
    if(b.i<12){b.y=groundAt(b.wx+10)-70*b.scale;b.speed=0;}
-   else {let q=clamp((b.phase-.48)/.45,0,1);b.speed=190*q;b.wx+=b.speed*dt;if(b.v===0)b.v=-285;b.v+=150*dt;b.y+=b.v*dt;}
+   else {let q=clamp((b.phase-.48)/.45,0,1);b.speed=speedTarget()*q;b.wx+=b.speed*dt;if(b.v===0)b.v=-285;b.v+=150*dt;b.y+=b.v*dt;}
   }
   if(b.mode!=='idle'){b.anim+=dt;while(b.anim>=.04){b.anim-=.04;fleetAdvance(b);}}
  }
@@ -770,7 +788,7 @@ function singleL5Step(dt){
  if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
 }
 function flockSprites(){
- return flockActive()?s.flock.birds.filter(b=>b.alpha>.25):[{wx:s.dist+X,y:s.y,scale:1,mode:s.mode,i:s.i,alpha:1}];
+ return flockActive()?s.flock.birds.filter(b=>b.alpha>.25):[{wx:s.dist+X,y:s.y,scale:s.visualSize||1,mode:s.mode,i:s.i,alpha:1}];
 }
 function flockTouches(b,o){
  const im=imgs.bird[b.mode==='idle'?'landing':b.mode][b.i],z=SCALE*b.scale,bx=b.wx-190*z,by=b.y-245*z,w=im.width*z,h=im.height*z,r=44,m=assets.birdMasks[b.mode==='idle'?'landing':b.mode][b.i];
@@ -784,7 +802,7 @@ function flockHitHazards(){
   const im=imgs.bird[b.mode==='idle'?'landing':b.mode][b.i],z=SCALE*b.scale,bx=b.wx-190*z,by=b.y-245*z,w=im.width*z,h=im.height*z;
   const bm=visibleAlpha(im),edge=Math.max(1.3,3*b.scale);
   for(const o of hazards){
-   if(o.stage!==5||s.hit.has(o.key)||o.x+o.w<bx||o.x>bx+w)continue;
+   if(o.stage!==level||s.hit.has(o.key)||o.x+o.w<bx||o.x>bx+w)continue;
    const x0=Math.max(bx,o.x),x1=Math.min(bx+w,o.x+o.w),y0=Math.max(by,o.y),y1=Math.min(by+h,o.y+o.h);
    if(x1<=x0||y1<=y0)continue;
    const om=visibleAlpha(imgs.obstacles[o.id]);let area=0,hit=null;
@@ -800,14 +818,19 @@ function flockHitHazards(){
 function pickFlockBonuses(){
  const m=s.flock;for(const o of m.bonuses){
   if(o.got||!flockSprites().some(b=>flockTouches(b,o)))continue;
-  o.got=true;o.pickedAt=m.t;globalThis.ForestAudio?.fx(o.kind);
+  o.got=true;o.pickedAt=m.t;globalThis.ForestAudio?.fx(o.kind==='grow'||o.kind==='shrink'?'pickup':o.kind);
+  if(level>=6&&['speed','slow','grow','shrink'].includes(o.kind)){
+   if(o.kind==='speed'||o.kind==='slow'){s.speedMode.tier=clamp(s.speedMode.tier+(o.kind==='speed'?1:-1),0,2);m.notice=['Замедление','Обычная скорость','Ускорение'][s.speedMode.tier];}
+   else{const k=SIZE_STEPS.reduce((best,v,i)=>Math.abs(v-s.size)<Math.abs(SIZE_STEPS[best]-s.size)?i:best,0);s.size=SIZE_STEPS[clamp(k+(o.kind==='grow'?1:-1),0,SIZE_STEPS.length-1)];m.notice=s.size<.8?'Маленькая птица':s.size>1.5?'Большая птица':'Обычный размер';}
+   m.noticeUntil=m.t+2.35;continue;
+  }
   let changed=o.kind==='split'?fleetStart():fleetMerge();
   m.notice=changed?(o.kind==='split'?'Разделение! Управляй всей стаей':'Объединение! Стая снова становится одной птицей'):(o.kind==='split'?'Стая уже разделена':'Птица уже одна');
   m.noticeUntil=m.t+2.35;
  }
 }
 function drawFlockBonuses(){
- if(level!==5)return;const m=s.flock;
+ if(level<5)return;const m=s.flock;
  for(const b of m.bonuses){const x=b.x-s.dist,age=b.got?m.t-b.pickedAt:-1;if(x<-100||x>W+100||b.got&&age>=.62)continue;
   ctx.save();ctx.translate(x,b.y);ctx.scale(.8,.8);BonusEffects.draw(ctx,b.kind,0,0,m.t,age);ctx.restore();
  }
@@ -867,11 +890,68 @@ function placeFifthHazards(){
 }
 const L5_TREES=[{id:6,x:25030,w:680,h:800,y:-55},{id:2,x:25910,w:1000,h:802,y:-57},{id:4,x:27070,w:790,h:815,y:-70},{id:3,x:28010,w:660,h:786,y:-41},{id:5,x:28850,w:940,h:800,y:-55},{id:1,x:30000,w:660,h:790,y:-45}];
 
-function nextLevel(){
- if(finished&&!s.dead&&level<5){level++;finished=false;s.hp=3;s.immune=0;s.size=s.visualSize=1;s.camY=0;s.puzzle=puzzleState();s.speedMode=speedState();s.flock=flockState();last=0;beginEntry();}
- else if(finished&&s.dead){reset(level);start();}
+const LATER_BONUS={
+ 6:[[1050,375,'speed','fast'],[3260,352,'slow','normal'],[4210,365,'split','split'],[7220,355,'merge','merge'],[8130,365,'slow','slow'],[9900,355,'speed','normal-end']],
+ 7:[[980,365,'shrink','small'],[3100,360,'grow','normal'],[4350,365,'speed','fast'],[6550,350,'slow','normal-speed'],[7540,365,'grow','large'],[9680,340,'shrink','normal-size']]
+};
+const LATER_TREES=[{id:2,x:31100,w:930,h:810,y:-65},{id:4,x:32420,w:780,h:790,y:-44},{id:6,x:33710,w:730,h:800,y:-55},{id:1,x:34930,w:680,h:820,y:-58},{id:3,x:36000,w:780,h:790,y:-45},{id:5,x:37350,w:900,h:810,y:-60},{id:2,x:38670,w:1000,h:830,y:-65}];
+function placeLaterHazards(n){
+ const base=(n-1)*SECTION,random=rng(8701+n);
+ const groundPlan=n===6?[[590,9,null,130],[1830,2,435],[2490,7,440],[3590,3,null,140],[5050,4,448],[5740,6,448],[6500,2,448],[7660,11,null,135],[8550,3,342],[9550,8,355],[10570,6,null,135]]:
+ [[540,10,null,130],[1750,4,411],[2300,7,414],[2750,2,410],[3670,5,null,135],[5140,6,480],[5750,4,480],[6970,3,480],[8130,1,495],[8970,7,495],[10200,4,null,140]];
+ const airPlan=n===6?[[1830,13,258],[2540,15,250],[5100,12,240],[5800,16,240],[6560,14,240],[9060,17,350],[10370,13,275]]:
+ [[1750,13,293],[2300,16,296],[2750,14,293],[3980,15,284],[5140,12,250],[5810,17,250],[7380,13,244],[8620,14,230],[9300,16,240]];
+ function ground([rel,id,top,w=150]){const center=base+rel,im=assets.obstacles[id],y=groundAt(center),h=top===null?w*im.h/im.w:clamp(y-top,52,330);w=h*im.w/im.h;const b=Math.max(...[-.36,-.18,0,.18,.36].map(q=>groundAt(center+w*q)));hazards.push({id,x:center-w/2,y:b-h+4,w,h,key:'l'+n+'g'+rel,stage:n});}
+ function hanging([rel,id,bottom]){const center=base+rel,i=(id-12)%3,h=220,im=imgs.branches[i],w=im.width*h/im.height,[u,v]=assets.branchAnchors[i],b={i,x:center-w*u,y:-8,w,h,stage:n};branches.push(b);const y=b.y+h*v-14,oh=bottom-y,o=assets.obstacles[id],ow=oh*o.w/o.h;hazards.push({id,x:center-ow/2,y,w:ow,h:oh,key:'l'+n+'a'+rel,stage:n});}
+ for(let rel=350;rel<SECTION;rel+=720+Math.floor(random()*170)){if(airPlan.some(([x])=>Math.abs(x-rel)<400))continue;const i=Math.floor(random()*imgs.branches.length),im=imgs.branches[i],h=185+random()*55;branches.push({i,x:base+rel-im.width*h/im.height*.5,y:-8,w:im.width*h/im.height,h,stage:n});}
+ groundPlan.forEach(ground);airPlan.forEach(hanging);
 }
-for(let n=1;n<=5;n++)$('level'+n).onclick=()=>{if(ready&&!started)reset(n)};
+function singleLaterStep(dt){
+ const f=flightStats(s.size),z=s.visualSize,target=speedTarget();
+ s.visualSize+=(s.size-s.visualSize)*Math.min(1,dt*9);s.heavyFlap=Math.max(0,(s.heavyFlap||0)-dt);
+ if(s.mode==='flight'){s.speed+=(target-s.speed)*(1-Math.exp(-dt*8));s.v+=f.gravity*dt;s.y+=s.v*dt;s.dist+=s.speed*dt;if(s.y<119*z){s.y=119*z;s.v=Math.max(0,s.v);}if(s.y+25*z>=surface()){s.y=surface()-25*z;s.landingSpeed=s.speed;s.mode='landing';s.i=0;s.anim=0;s.phase=0;s.v=0;}}
+ else if(s.mode==='landing'){s.phase+=dt;let p=clamp(s.phase/.72,0,1);s.speed=(s.landingSpeed||target)*(1-p)*(1-p);s.dist+=s.speed*dt;s.y=surface()-(25+45*p)*z;}
+ else if(s.mode==='idle'){s.speed=0;s.y=surface()-70*z;}
+ else if(s.mode==='takeoff'){s.phase+=dt;if(s.i<12){s.y=surface()-70*z;s.speed=0;}else{s.speed=target*clamp((s.phase-.48)/.45,0,1);s.dist+=s.speed*dt;if(s.v===0)s.v=-f.takeoff;s.v+=f.takeoffGravity*dt;s.y+=s.v*dt;}}
+ if(s.mode!=='idle'){s.anim+=dt;while(s.anim>=.04){s.anim-=.04;advanceFrame();}}
+}
+function laterStep(dt){
+ const m=s.flock;m.t+=dt;s.speedMode.t+=dt;s.immune=Math.max(0,s.immune-dt);
+ if(flockActive())fleetPhysics(dt);else singleLaterStep(dt);
+ pickFlockBonuses();flockHitHazards();
+ if(s.dist>=SECTION*level-114&&!s.dead&&s.mode==='flight'){if(level===MAX_LEVEL)beginNest();else{captureFlockExit();beginExit();}return;}
+ let tip=s.mode==='idle'?'Коснись экрана, чтобы взлететь':m.t<m.noticeUntil?m.notice:'';
+ if(level===MAX_LEVEL&&s.dist>SECTION*MAX_LEVEL-1600&&!tip)tip='Дом уже близко';
+ $('message').textContent=tip;$('message').classList.toggle('show',!!tip);
+}
+const STORY_END='После бури птица потеряла дорогу домой. Волшебные перья леса помогли ей найти своё гнездо. Теперь она дома.';
+function beginNest(){cinema={kind:'nest',t:0,from:s.dist,end:SECTION*MAX_LEVEL,y:s.y,size:s.visualSize};s.mode='flight';s.immune=0;$('message').classList.toggle('show',false);updateUI();}
+function nestStep(dt,c){
+ let t=c.t;
+ if(t<.85){const p=clamp(t/.85,0,1);s.dist=c.from+(c.end-c.from)*(2*p-p*p);s.x=X+p*220;s.y=c.y-22*p;return}
+ if(!s.story){s.story={t:0,frame:0};$('stage').classList.toggle('finale',true);}
+ s.story.t=t-.85;let a=s.story.t;
+ if(a<2.15){s.mode='flight';s.story.frame=Math.floor(a/.04)%17;}
+ else if(a<3.35){s.mode='landing';s.story.frame=clamp(Math.floor((a-2.15)/.04),0,29);}
+ else{s.mode='idle';s.story.frame=29;}
+ if(a>=5.2){finished=true;cinema=null;s.speed=0;s.dist=SECTION*MAX_LEVEL;updateUI();}
+}
+function drawFinale(){
+ ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ const c=s.story,t=c.t;ctx.drawImage(imgs.nest,0,0,W,H);
+ const p=clamp(t/2.15,0,1),q=p*p*(3-2*p),x=-110+930*q,y=230+90*q-55*Math.sin(Math.PI*p);
+ let a=clamp((t-2.15)/1.2,0,1),z=.34,im=imgs.bird[s.mode==='idle'?'landing':s.mode][c.frame];ctx.drawImage(im,x-190*z,y+24*a-245*z,im.width*z,im.height*z);
+ if(t<.5){ctx.fillStyle='rgba(12,30,38,'+(1-t/.5)+')';ctx.fillRect(0,0,W,H);}
+ if(t>3.5&&!finished){$('message').textContent='Наконец-то дома…';$('message').classList.toggle('show',true);}else $('message').classList.toggle('show',false);
+ $('progress').style.width='100%';
+}
+
+function nextLevel(){
+ if(finished&&!s.dead&&level<MAX_LEVEL){level++;finished=false;s.hp=3;s.immune=0;s.size=s.visualSize=1;s.camY=0;s.puzzle=puzzleState();s.speedMode=speedState();s.flock=flockState();last=0;beginEntry();}
+ else if(finished&&s.dead){reset(level);start();}
+ else if(finished&&level===MAX_LEVEL){reset(1);}
+}
+for(let n=1;n<=MAX_LEVEL;n++)$('level'+n).onclick=()=>{if(ready&&!started)reset(n)};
 $('menu').onclick=()=>{if(ready&&(paused||finished))reset(level)};
 $('repeat').onclick=()=>{if(finished&&!s.dead){reset(level);start();}};
 $('sound').onclick=()=>{globalThis.ForestAudio?.toggle();};
@@ -880,5 +960,5 @@ $('restart').onclick=()=>{if(ready)reset()};
 $('pause').onclick=()=>{globalThis.ForestAudio?.unlock();if(ready&&started&&!finished){paused=!paused;last=0;updateUI()}};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(paused){paused=false;last=0;updateUI()}else flap()}}else if(e.code==='Escape'&&started&&!finished){paused=!paused;updateUI()}});
 addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&started&&!finished){paused=true;updateUI()}});
-Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map((v,i)=>decodedTile('smooth-ground-'+i+'.webp'))),Promise.all(assets.worldTrees.map((v,i)=>i===0?Promise.resolve(null):decodedTile(i===2?'bark-a.webp':'bark-final-'+i+'.webp'))),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map((v,i)=>decodedTile('smooth-puzzle-'+i+'.webp'))),Promise.all(['smooth-strata-0.webp','smooth-strata-1.webp','smooth-strata-2.webp'].map(decodedTile)),Promise.all(['smooth-tunnel-0.webp','smooth-tunnel-1.webp'].map(decodedTile)),BonusEffects.ready,decodedTile("level4-bg.webp"),Promise.all(Array.from({length:8},(_,i)=>decodedTile("level4-ground-"+i+".webp"))),decodedTile("level5-bg.webp"),Promise.all(Array.from({length:7},(_,i)=>decodedTile("level5-ground-"+i+".webp")))]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,strata,tunnel,_bonusReady,bg4,floor4,bg5,floor5])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,strata,tunnel,bg4,floor4,bg5,floor5};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
+Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map((v,i)=>decodedTile('smooth-ground-'+i+'.webp'))),Promise.all(assets.worldTrees.map((v,i)=>i===0?Promise.resolve(null):decodedTile(i===2?'bark-a.webp':'bark-final-'+i+'.webp'))),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map((v,i)=>decodedTile('smooth-puzzle-'+i+'.webp'))),Promise.all(['smooth-strata-0.webp','smooth-strata-1.webp','smooth-strata-2.webp'].map(decodedTile)),Promise.all(['smooth-tunnel-0.webp','smooth-tunnel-1.webp'].map(decodedTile)),BonusEffects.ready,decodedTile("level4-bg.webp"),Promise.all(Array.from({length:8},(_,i)=>decodedTile("level4-ground-"+i+".webp"))),decodedTile("level5-bg.webp"),Promise.all(Array.from({length:7},(_,i)=>decodedTile("level5-ground-"+i+".webp"))),decodedTile("level6-bg.webp"),decodedTile("level7-bg.webp"),decodedTile("nest-finale.webp")]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,strata,tunnel,_bonusReady,bg4,floor4,bg5,floor5,bg6,bg7,nest])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,strata,tunnel,bg4,floor4,bg5,floor5,bg6,bg7,nest};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
 </script></body></html>

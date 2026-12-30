@@ -1,7 +1,7 @@
 /* Forest Flight audio — independent music, forest ambience and feather Foley. */
 window.ForestAudio=(()=>{
  const cues={"pickup":[.5227,.936],"hit":[1.6087,.7841],"landing":[2.5428,.5647],"speed":[3.2575,1.3077],"slow":[4.7151,1.2195],"split":[6.0846,.8475],"merge":[7.0821,1.0454],"win":[8.2775,3.04],"retry":[11.4675,2]};
- const wingCues=[[0.0, 0.27], [0.42, 0.27], [0.84, 0.27], [1.26, 0.27], [1.68, 0.32]];
+ const wingCues=[[0.0, 0.195], [0.345, 0.195], [0.69, 0.195], [1.035, 0.195], [1.38, 0.195]];
  let enabled=true;try{enabled=localStorage.getItem('forest-audio')!=='off'}catch(e){}
  const music=new Audio('forest-music-v2.mp3'),forest=new Audio('forest-nature-v3.mp3');
  for(const a of [music,forest]){a.loop=true;a.preload='none'}
@@ -19,7 +19,7 @@ window.ForestAudio=(()=>{
   if(C&&!ctx)try{ctx=new C()}catch(e){}
   if(ctx){if(ctx.state!=='running')ctx.resume().catch(()=>{});
    if(!loading&&!buffer)loading=loadAudio('forest-effects-v2.mp3').then(b=>{buffer=b;if(pending){let p=pending;pending=null;if(Date.now()-p.at<500)fx(p.name)}}).catch(()=>{loading=null});
-   if(!wingLoading&&!wingBuffer)wingLoading=loadAudio('forest-wings-v3.mp3').then(b=>{wingBuffer=b}).catch(()=>{wingLoading=null});
+   if(!wingLoading&&!wingBuffer)wingLoading=loadAudio('forest-wings-v4.mp3').then(b=>{wingBuffer=b}).catch(()=>{wingLoading=null});
   }
   // Start both media tracks within the same player gesture for mobile autoplay policies.
   if(!previous||!previous.paused&&!previous.finished)playMusic();
@@ -43,7 +43,7 @@ window.ForestAudio=(()=>{
   const size=Math.max(.4,Math.min(1.7,bird.size||1));
   // The flock has quieter individual wings, rather than five times the volume.
   const vol=(count>1?.23:.49)*Math.sqrt(size)*Math.max(0,Math.min(1,bird.alpha??1));
-  cuePlay(wingBuffer,wingCues[wingIndex++%wingCues.length],vol,Math.max(.84,Math.min(1.18,1.03/Math.sqrt(size))));
+  cuePlay(wingBuffer,wingCues[wingIndex++%wingCues.length],vol,1);
  }
  function syncWings(state){
   const current=new Map(),birds=state.wings||[];
@@ -51,10 +51,10 @@ window.ForestAudio=(()=>{
    if(bird.alpha<.2)continue;
    const before=wingFrames.get(bird.id);
    current.set(bird.id,{mode:bird.mode,frame:bird.frame});
-   // The downstroke begins on frame 11 of the approved 17-frame flight cycle.
+   // The downstroke begins on frame 10 of the approved 17-frame flight cycle.
    // Detect crossings, not taps, so every visible beat makes exactly one sound.
    if(bird.mode==='flight'&&before?.mode==='flight'){
-    const progress=(bird.frame-before.frame+17)%17,until=(11-before.frame+17)%17;
+    const progress=(bird.frame-before.frame+17)%17,until=(10-before.frame+17)%17;
     if(until>0&&until<=progress)feather(bird,birds.length);
    }else if(bird.mode==='takeoff'&&before?.mode==='takeoff'&&before.frame<18&&bird.frame>=18)feather(bird,birds.length);
   }
