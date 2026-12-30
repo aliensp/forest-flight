@@ -6,11 +6,26 @@
 <script src="level4-ground-profile.js"></script>
 <script src="level5-ground-profile.js"></script>
 <script src="bonus-effects.js?v=2"></script>
-<script src="game-audio.js?v=2"></script>
+<script src="game-audio.js?v=3"></script>
 <script>
 'use strict';
 const W=1280,H=720,X=330,SECTION=11400,END=34200,SCALE=.46;
 const $=id=>document.getElementById(id),ctx=$('canvas').getContext('2d',{alpha:false});
+// Composite the distant landscape at integer source coordinates before applying
+// screen scaling. This eliminates subpixel cracks between adjoining tiles.
+const farCanvas=document.createElement('canvas');farCanvas.width=W;farCanvas.height=H;
+const farCtx=farCanvas.getContext('2d',{alpha:false});
+let lastFarOffset=NaN;
+function farLandscape(offset){
+ if(offset!==lastFarOffset){
+  farCtx.setTransform(1,0,0,1,0,0);farCtx.fillStyle='#132936';farCtx.fillRect(0,0,W,H);
+  for(let j=0;j<imgs.worldBg.length;j++){let im=imgs.worldBg[j],x=assets.worldBg[j].x-offset;if(x+im.width>0&&x<W)farCtx.drawImage(im,x,0);}
+  if(imgs.bg4){let x=7280-offset;if(x<W&&x+imgs.bg4.width>0)farCtx.drawImage(imgs.bg4,x,0);}
+  if(imgs.bg5){let x=8450-offset;if(x<W&&x+imgs.bg5.width>0)farCtx.drawImage(imgs.bg5,x,0);}
+  lastFarOffset=offset;
+ }
+ ctx.drawImage(farCanvas,0,0,W,H);
+}
 let renderScale=1;
 function resizeRender(){const canvas=$('canvas'),r=canvas.getBoundingClientRect();renderScale=Math.max(1,Math.min(2,r.width*(window.devicePixelRatio||1)/W));canvas.width=Math.round(W*renderScale);canvas.height=Math.round(H*renderScale);if(ready)draw();}
 let imgs={},ready=false,paused=false,started=false,finished=false,last=0;
@@ -132,9 +147,7 @@ function draw(){
  
  // Snap only contiguous image layers to the same pixel grid to prevent fractional-edge seams.
  const farOffset=Math.round(110+s.dist*.16),treeOffset=460+s.dist*.48,floorOffset=Math.round(130+s.dist);
- for(let j=0;j<imgs.worldBg.length;j++){let im=imgs.worldBg[j],x=assets.worldBg[j].x-farOffset;if(x+im.width>0&&x<W)ctx.drawImage(im,x,0);}
- if(imgs.bg4){let x=7280-farOffset;if(x<W&&x+imgs.bg4.width>0)ctx.drawImage(imgs.bg4,x,0);}
- if(imgs.bg5){let x=8450-farOffset;if(x<W&&x+imgs.bg5.width>0)ctx.drawImage(imgs.bg5,x,0);}
+ farLandscape(farOffset);
  for(const t of [...assets.treeLayout,...L4_TREES,...L5_TREES]){
   let x=t.x-treeOffset;if(x+t.w<=0||x>=W)continue;
   if(t.id===0){
@@ -173,7 +186,7 @@ function flightStats(size){
  return {gravity:1020,flap:185,cooldown:.13,takeoff:175,takeoffGravity:205};
 }
 function flap(){if(!ready||paused||finished||cinema)return;if(!started){start();return;}
- globalThis.ForestAudio?.unlock();if(s.mode!=='landing')globalThis.ForestAudio?.fx('flap');
+ globalThis.ForestAudio?.unlock();
  if(flockActive()){fleetFlap();return;}
  if(s.mode==='landing'){s.queued=true;}
  else if(s.mode==='idle'){beginTakeoff();}
@@ -534,7 +547,7 @@ function drawPuzzle(){
  for(const b of p.bonuses)orb(b);
 }
 
-function tick(t){let dt=last?Math.min(.04,(t-last)/1000):0;last=t;step(dt);globalThis.ForestAudio?.sync({level,started,paused,finished,dead:s.dead,hp:s.hp,mode:s.mode});draw();requestAnimationFrame(tick);}
+function tick(t){let dt=last?Math.min(.04,(t-last)/1000):0;last=t;step(dt);globalThis.ForestAudio?.sync({level,started,paused,finished,dead:s.dead,hp:s.hp,mode:s.mode,wings:flockActive()&&!cinema?s.flock.birds.map(b=>({id:b.id,mode:b.mode,frame:b.i,size:b.scale,alpha:b.alpha})): [{id:'single',mode:s.mode,frame:s.i,size:s.visualSize||1,alpha:1}]});draw();requestAnimationFrame(tick);}
 $('canvas').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
 $('flap').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
 const B4=SECTION*3, SPEED_STEPS=[90,190,420];
