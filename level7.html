@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="forest-flight-level7-1"><title>Лесная долина — непрерывный мир</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="forest-flight-build" content="forest-flight-level7-2"><title>Лесная долина — непрерывный мир</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1e26;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none}body{display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#223b4f;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:#fff;border:1px solid #ffffff83;background:#19333bbb;box-shadow:0 2px 8px #0005;border-radius:50%;display:grid;place-items:center}button:active{transform:scale(.94)}.top{position:absolute;inset:3% 3% auto;display:flex;align-items:center;gap:12px;pointer-events:none}.progress{height:clamp(7px,1.4vw,14px);border:1.5px solid #ffe6aa;background:#142933b8;border-radius:12px;width:42%;margin:auto;box-shadow:0 2px 8px #0005;overflow:hidden}.progress i{display:block;background:linear-gradient(#fff1a8,#e3a32f);width:0%;height:100%;border-radius:8px}.top button{width:clamp(31px,5vw,54px);aspect-ratio:1;pointer-events:auto;font-size:clamp(17px,2.4vw,26px)}#flap{position:absolute;left:3%;bottom:4%;width:clamp(44px,9vw,108px);aspect-ratio:1;display:grid;place-content:center;background:#203d4b8c;backdrop-filter:blur(4px);border:2px solid #fff9;font-size:clamp(10px,1.3vw,16px);font-weight:600;gap:2px}#flap b{font-size:clamp(20px,3vw,38px);line-height:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#142b40aa,#142b403b,#142b40bb);text-align:center;padding:15px}.overlay[hidden]{display:none}.panel{max-width:85%;text-shadow:0 2px 8px #000}.panel h1{font-size:clamp(23px,4vw,50px);margin:0 0 8px;font-weight:650}.panel p{font-size:clamp(11px,1.6vw,19px);margin:0 0 18px}.panel button{display:inline-block;border-radius:32px;background:#ffe4a8;color:#523315;padding:.65em 1.8em;font-weight:800;font-size:clamp(14px,1.8vw,22px);border:2px solid #fff2cc}#message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#19323dc0;padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:clamp(10px,1.4vw,15px);pointer-events:none;opacity:0;transition:opacity .2s}#message.show{opacity:1}#rotate{display:none;position:absolute;bottom:12vh;font-size:14px;color:#bcd3d8}@media(orientation:portrait){#rotate{display:block}}
 .hearts{display:flex;gap:5px;align-items:center;padding:5px 10px;background:#1a2934b9;border:1px solid #ffdfa3;border-radius:22px;box-shadow:0 2px 6px #0007}.heart{font-size:clamp(16px,2.7vw,34px);line-height:1;color:#ff4a42;text-shadow:0 1px 2px #6b110f,0 0 3px #ffdca1}.heart.lost{color:#54616a;text-shadow:none}.top{gap:8px}.progress{margin:auto;flex:0 1 43%}#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px 11px #ed344f;opacity:0;transition:opacity .15s}#hurt.active{opacity:.7}.panel.result{background:linear-gradient(160deg,#26444bed,#142a36f0);border:2px solid #f1cf82;border-radius:22px;padding:clamp(16px,3vw,40px);box-shadow:0 12px 45px #0008,inset 0 0 0 3px #ffd78b24}.panel .actions{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}.panel button.secondary{background:#244858;color:#fff4d5;border-color:#e4c47d}.panel button[hidden]{display:none}.panel button:disabled{opacity:.42;cursor:default}.panel.result h1{color:#ffe6ad}.panel.result{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.level-select{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(7px,1.2vw,14px);margin:0 0 clamp(10px,2vw,22px)}.level-select[hidden]{display:none}.panel .level-select button{border-radius:14px;min-width:clamp(30px,7vw,80px);padding:.43em .65em;line-height:1.2}.panel .level-select button[aria-pressed=true]{background:#ffe4a8;color:#523315;border-color:#fff2cc;box-shadow:0 0 15px #ffd78b65}.panel button.menu-link{font-size:clamp(11px,1.4vw,16px);border:0;background:transparent;color:#fff4d5;box-shadow:none;padding:.55em .9em;text-decoration:underline;margin-top:8px}.panel button.menu-link[hidden]{display:none}#speedReadout{position:absolute;top:clamp(47px,7vw,85px);left:50%;transform:translateX(-50%);padding:4px 12px;color:#ffe9b7;background:#17323cd9;border:1px solid #ffd78b88;border-radius:20px;font-size:clamp(11px,1.8vw,20px);font-weight:600;pointer-events:none;white-space:nowrap}#speedReadout[hidden]{display:none}#stage.finale .top,#stage.finale #flap,#stage.finale #speedReadout{visibility:hidden}#stage.finale .overlay{place-items:end center;padding-bottom:3vh}#stage.finale .panel{max-width:min(95%,760px);padding:clamp(12px,2vw,24px)}#stage.finale #message{max-width:85%;text-align:center}</style></head><body><main id="stage"><canvas id="canvas" width="1280" height="720"></canvas><div id="hurt"></div><div class="top"><div class="hearts" id="hearts" aria-label="Здоровье"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div><div class="progress" aria-label="Прогресс"><i id="progress"></i></div><button id="sound" aria-label="Выключить звук" title="Звук">♪</button><button id="restart" aria-label="Начать сначала">↻</button><button id="pause" aria-label="Пауза">Ⅱ</button></div><button id="flap" aria-label="Взмах"><b>↟</b><span>Взмах</span></button><div id="speedReadout" hidden></div><div id="message"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline"><div class="panel" id="panel"><h1 id="headline">Лесная долина</h1><p id="subtitle">Загрузка…</p><div id="levelSelect" class="level-select" hidden aria-label="Выбор уровня"><button id="level1" class="secondary" aria-pressed="true">1</button><button id="level2" class="secondary" aria-pressed="false">2</button><button id="level3" class="secondary" aria-pressed="false">3</button><button id="level4" class="secondary" aria-pressed="false">4</button><button id="level5" class="secondary" aria-pressed="false">5</button><button id="level6" class="secondary" aria-pressed="false">6</button><button id="level7" class="secondary" aria-pressed="false">7</button></div><div class="actions"><button id="repeat" class="secondary" hidden>Повторить</button><button id="start" disabled>Начать полёт</button></div><button id="menu" class="menu-link" hidden>Выбор уровня</button></div></div></main><div id="rotate">Для игры удобнее повернуть телефон горизонтально</div>
@@ -155,7 +155,6 @@ async function decodedTile(src){const a=await img(src);if(typeof a.decode==='fun
 function tile(im,offset,y,width,height){let i=Math.floor(offset/width),x=i*width-offset;while(x<W){ctx.save();if(mod(i,2)===1){ctx.translate(x+width,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,width,height);}else ctx.drawImage(im,x,y,width,height);ctx.restore();i++;x+=width;}}
 function draw(){
  if(!ready)return;
- if(s.story){drawFinale();return;}
  ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
  ctx.fillStyle="#132936";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,-(s.camY||0));
  
@@ -173,6 +172,7 @@ function draw(){
     }
   }else ctx.drawImage(imgs.worldTrees[t.id],x,t.y,t.w,t.h);
  }
+ drawHomeNest();
  if(level===3)drawSubsoil();
  for(let j=0;j<imgs.worldFloor.length;j++){let im=imgs.worldFloor[j],x=assets.worldFloor[j].x-floorOffset,w=j===imgs.worldFloor.length-1?800:1600;if(x+w>0&&x<W)ctx.drawImage(level===3&&s.dist+W>ROCK.shaft-650&&s.dist<ROCK.exit+850?softGround(j):im,x,assets.worldFloorY,w,350);}
 
@@ -190,7 +190,6 @@ function draw(){
  let bs=SCALE*(s.visualSize||1);if(s.x-190*bs<W&&s.x+(405-190)*bs>0)ctx.drawImage(im,s.x-190*bs,s.y-245*bs,im.width*bs,im.height*bs);ctx.restore();}
  if(s.dead&&s.lastImpact){const x=s.lastImpact.x-s.dist,y=s.lastImpact.y;ctx.save();ctx.strokeStyle='#ffdf84';ctx.lineWidth=3;ctx.shadowColor='#ff431d';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ff6c38';ctx.beginPath();ctx.arc(x,y,3.8,0,Math.PI*2);ctx.fill();ctx.restore();}
  ctx.restore();
- if(cinema?.kind==='nest'&&!s.story&&cinema.t>.50){ctx.fillStyle='rgba(12,30,38,'+clamp((cinema.t-.50)/.35,0,1)+')';ctx.fillRect(0,0,W,H);}
  if(displayHp!==s.hp){displayHp=s.hp;$('hearts').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart '+(i>=s.hp?'lost':'')+'">♥</span>').join('');}$('hurt').classList.toggle('active',s.immune>.9);
  const readout=$('speedReadout');readout.hidden=level<4||!started||finished;readout.textContent=level===4?['Медленно ×0,47','Обычная скорость','Быстро ×2,21'][s.speedMode.tier]:level===5?(flockActive()?(s.flock.phase==='merge'?'Объединение…':'Стая · 5 птиц'):'Одна птица'):level>=6?(flockActive()?'Стая · 5 птиц':s.size<.8?'Маленькая птица':s.size>1.5?'Большая птица':['Медленно ×0,47','Обычная скорость','Быстро ×2,21'][s.speedMode.tier]):'';
  $('progress').style.width=(100*clamp((s.dist-(level-1)*SECTION)/SECTION,0,1))+'%';
@@ -903,7 +902,7 @@ function placeLaterHazards(n){
  [[1750,13,293],[2300,16,296],[2750,14,293],[3980,15,284],[5140,12,250],[5810,17,250],[7380,13,244],[8620,14,230],[9300,16,240]];
  function ground([rel,id,top,w=150]){const center=base+rel,im=assets.obstacles[id],y=groundAt(center),h=top===null?w*im.h/im.w:clamp(y-top,52,330);w=h*im.w/im.h;const b=Math.max(...[-.36,-.18,0,.18,.36].map(q=>groundAt(center+w*q)));hazards.push({id,x:center-w/2,y:b-h+4,w,h,key:'l'+n+'g'+rel,stage:n});}
  function hanging([rel,id,bottom]){const center=base+rel,i=(id-12)%3,h=220,im=imgs.branches[i],w=im.width*h/im.height,[u,v]=assets.branchAnchors[i],b={i,x:center-w*u,y:-8,w,h,stage:n};branches.push(b);const y=b.y+h*v-14,oh=bottom-y,o=assets.obstacles[id],ow=oh*o.w/o.h;hazards.push({id,x:center-ow/2,y,w:ow,h:oh,key:'l'+n+'a'+rel,stage:n});}
- for(let rel=350;rel<SECTION;rel+=720+Math.floor(random()*170)){if(airPlan.some(([x])=>Math.abs(x-rel)<400))continue;const i=Math.floor(random()*imgs.branches.length),im=imgs.branches[i],h=185+random()*55;branches.push({i,x:base+rel-im.width*h/im.height*.5,y:-8,w:im.width*h/im.height,h,stage:n});}
+ for(let rel=350;rel<SECTION;rel+=720+Math.floor(random()*170)){if(airPlan.some(([x])=>Math.abs(x-rel)<400)||n===7&&rel>SECTION-850)continue;const i=Math.floor(random()*imgs.branches.length),im=imgs.branches[i],h=185+random()*55;branches.push({i,x:base+rel-im.width*h/im.height*.5,y:-8,w:im.width*h/im.height,h,stage:n});}
  groundPlan.forEach(ground);airPlan.forEach(hanging);
 }
 function singleLaterStep(dt){
@@ -921,29 +920,48 @@ function laterStep(dt){
  pickFlockBonuses();flockHitHazards();
  if(s.dist>=SECTION*level-114&&!s.dead&&s.mode==='flight'){if(level===MAX_LEVEL)beginNest();else{captureFlockExit();beginExit();}return;}
  let tip=s.mode==='idle'?'Коснись экрана, чтобы взлететь':m.t<m.noticeUntil?m.notice:'';
- if(level===MAX_LEVEL&&s.dist>SECTION*MAX_LEVEL-1600&&!tip)tip='Дом уже близко';
+ if(level===MAX_LEVEL&&HOME.x-s.dist<W-90&&!tip)tip='Гнездо впереди!';
  $('message').textContent=tip;$('message').classList.toggle('show',!!tip);
 }
 const STORY_END='После бури птица потеряла дорогу домой. Волшебные перья леса помогли ей найти своё гнездо. Теперь она дома.';
-function beginNest(){cinema={kind:'nest',t:0,from:s.dist,end:SECTION*MAX_LEVEL,y:s.y,size:s.visualSize};s.mode='flight';s.immune=0;$('message').classList.toggle('show',false);updateUI();}
-function nestStep(dt,c){
- let t=c.t;
- if(t<.85){const p=clamp(t/.85,0,1);s.dist=c.from+(c.end-c.from)*(2*p-p*p);s.x=X+p*220;s.y=c.y-22*p;return}
- if(!s.story){s.story={t:0,frame:0};$('stage').classList.toggle('finale',true);}
- s.story.t=t-.85;let a=s.story.t;
- if(a<2.15){s.mode='flight';s.story.frame=Math.floor(a/.04)%17;}
- else if(a<3.35){s.mode='landing';s.story.frame=clamp(Math.floor((a-2.15)/.04),0,29);}
- else{s.mode='idle';s.story.frame=29;}
- if(a>=5.2){finished=true;cinema=null;s.speed=0;s.dist=SECTION*MAX_LEVEL;updateUI();}
+// A real foreground object in the same world coordinates as the bird and terrain.
+// Its calibrated bowl is approximately 2.5 normal bird body lengths wide.
+const HOME={x:79990,w:840,cx:.42,cy:.435,rootX:.80,rootY:.98,burial:195};
+function homeGeometry(){
+ const im=imgs.nest,h=HOME.w*im.height/im.width,ground=groundAt(HOME.x+HOME.rootX*HOME.w);
+ const y=ground+HOME.burial-HOME.rootY*h;
+ return {im,x:HOME.x,y,w:HOME.w,h,landX:HOME.x+HOME.cx*HOME.w,landY:y+HOME.cy*h};
 }
-function drawFinale(){
- ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
- const c=s.story,t=c.t;ctx.drawImage(imgs.nest,0,0,W,H);
- const p=clamp(t/2.15,0,1),q=p*p*(3-2*p),x=-110+930*q,y=230+90*q-55*Math.sin(Math.PI*p);
- let a=clamp((t-2.15)/1.2,0,1),z=.34,im=imgs.bird[s.mode==='idle'?'landing':s.mode][c.frame];ctx.drawImage(im,x-190*z,y+24*a-245*z,im.width*z,im.height*z);
- if(t<.5){ctx.fillStyle='rgba(12,30,38,'+(1-t/.5)+')';ctx.fillRect(0,0,W,H);}
- if(t>3.5&&!finished){$('message').textContent='Наконец-то дома…';$('message').classList.toggle('show',true);}else $('message').classList.toggle('show',false);
- $('progress').style.width='100%';
+function drawHomeNest(){
+ if(level!==MAX_LEVEL||!imgs.nest)return;
+ const n=homeGeometry(),x=n.x-s.dist;
+ if(x+n.w>0&&x<W)ctx.drawImage(n.im,x,n.y,n.w,n.h);
+}
+function beginNest(){
+ const n=homeGeometry(),fromX=s.dist+s.x,velocity=Math.max(65,s.speed);
+ cinema={kind:'nest',t:0,from:s.dist,end:END,fromX,fromY:s.y,velocity,
+  brake:Math.max(.25,2*Math.max(0,END-s.dist)/velocity),
+  fly:clamp((n.landX-fromX)/170,1.8,3.8),landX:n.landX,landY:n.landY-153*SCALE*s.visualSize,size:s.visualSize};
+ s.mode='flight';s.immune=0;$('message').classList.toggle('show',false);updateUI();
+}
+function nestStep(dt,c){
+ const t=c.t,p=clamp(t/c.brake,0,1);
+ s.dist=c.from+(c.end-c.from)*(2*p-p*p);
+ const a=clamp(t/c.fly,0,1),q=a*a*(3-2*a);
+ // Smooth Hermite approach: preserves initial horizontal velocity, finishes at rest.
+ const x=c.fromX+(c.landX-c.fromX)*q+(a*a*a-2*a*a+a)*Math.min(c.velocity*c.fly,2*(c.landX-c.fromX));
+ s.x=x-s.dist;
+ if(t<c.fly){
+  s.mode='flight';s.y=c.fromY+(c.landY-44-c.fromY)*q-25*Math.sin(Math.PI*a);
+ } else {
+  const age=t-c.fly,landing=clamp(age/1.2,0,1);
+  s.x=c.landX-s.dist;s.y=c.landY-44*(1-landing)*(1-landing);
+  if(age<1.2){s.mode='landing';s.i=clamp(Math.floor(age/.04),0,29);}
+  else{s.mode='idle';s.i=29;s.speed=0;$('stage').classList.toggle('finale',true);}
+  s.story={t:age,frame:s.i};
+  $('message').textContent='Наконец-то дома…';$('message').classList.toggle('show',age>=1.2&&age<3);
+  if(age>=3){finished=true;cinema=null;s.dist=END;s.x=c.landX-END;s.y=c.landY;s.speed=0;$('message').classList.toggle('show',false);updateUI();}
+ }
 }
 
 function nextLevel(){
@@ -960,5 +978,5 @@ $('restart').onclick=()=>{if(ready)reset()};
 $('pause').onclick=()=>{globalThis.ForestAudio?.unlock();if(ready&&started&&!finished){paused=!paused;last=0;updateUI()}};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(paused){paused=false;last=0;updateUI()}else flap()}}else if(e.code==='Escape'&&started&&!finished){paused=!paused;updateUI()}});
 addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&started&&!finished){paused=true;updateUI()}});
-Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map((v,i)=>decodedTile('smooth-ground-'+i+'.webp'))),Promise.all(assets.worldTrees.map((v,i)=>i===0?Promise.resolve(null):decodedTile(i===2?'bark-a.webp':'bark-final-'+i+'.webp'))),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map((v,i)=>decodedTile('smooth-puzzle-'+i+'.webp'))),Promise.all(['smooth-strata-0.webp','smooth-strata-1.webp','smooth-strata-2.webp'].map(decodedTile)),Promise.all(['smooth-tunnel-0.webp','smooth-tunnel-1.webp'].map(decodedTile)),BonusEffects.ready,decodedTile("level4-bg.webp"),Promise.all(Array.from({length:8},(_,i)=>decodedTile("level4-ground-"+i+".webp"))),decodedTile("level5-bg.webp"),Promise.all(Array.from({length:7},(_,i)=>decodedTile("level5-ground-"+i+".webp"))),decodedTile("level6-bg.webp"),decodedTile("level7-bg.webp"),decodedTile("nest-finale.webp")]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,strata,tunnel,_bonusReady,bg4,floor4,bg5,floor5,bg6,bg7,nest])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,strata,tunnel,bg4,floor4,bg5,floor5,bg6,bg7,nest};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
+Promise.all([Promise.all(assets.worldBg.map(v=>img(v.src))),Promise.all(assets.worldFloor.map((v,i)=>decodedTile('smooth-ground-'+i+'.webp'))),Promise.all(assets.worldTrees.map((v,i)=>i===0?Promise.resolve(null):decodedTile(i===2?'bark-a.webp':'bark-final-'+i+'.webp'))),Promise.all(assets.branches.map(img)),Promise.all(Object.entries(assets.bird).map(async([k,v])=>[k,await Promise.all(v.map(img))])),Promise.all(assets.obstacles.map(o=>img(o.src))),Promise.all(assets.puzzleRocks.map((v,i)=>decodedTile('smooth-puzzle-'+i+'.webp'))),Promise.all(['smooth-strata-0.webp','smooth-strata-1.webp','smooth-strata-2.webp'].map(decodedTile)),Promise.all(['smooth-tunnel-0.webp','smooth-tunnel-1.webp'].map(decodedTile)),BonusEffects.ready,decodedTile("level4-bg.webp"),Promise.all(Array.from({length:8},(_,i)=>decodedTile("level4-ground-"+i+".webp"))),decodedTile("level5-bg.webp"),Promise.all(Array.from({length:7},(_,i)=>decodedTile("level5-ground-"+i+".webp"))),decodedTile("level6-bg.webp"),decodedTile("level7-bg.webp"),decodedTile("home-nest-v2.webp")]).then(([worldBg,worldFloor,worldTrees,branches,bird,obstacles,puzzleRocks,strata,tunnel,_bonusReady,bg4,floor4,bg5,floor5,bg6,bg7,nest])=>{imgs={worldBg,worldFloor,worldTrees,branches,bird:Object.fromEntries(bird),obstacles,puzzleRocks,strata,tunnel,bg4,floor4,bg5,floor5,bg6,bg7,nest};assets.obstacles.forEach(o=>unpack(o.mask));Object.values(assets.birdMasks).flat().forEach(unpack);placeHazards();ready=true;reset(1);requestAnimationFrame(tick)}).catch(e=>{ $('subtitle').textContent='Не удалось загрузить графику';console.error(e)});
 </script></body></html>
